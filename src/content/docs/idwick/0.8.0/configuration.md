@@ -1,8 +1,8 @@
 ---
 title: "Configuration & ForwardAuth"
 description: "Declarative YAML configuration, environment overrides, and reverse-proxy ForwardAuth."
-section: "Guides"
-order: 30
+section: "Self-Hosting & Deployment"
+order: 40
 ---
 
 `idwick` reads declarative configuration from `config.yml` and allows any value to be overridden via environment variables. Secrets (`MASTER_ENCRYPTION_KEY`, `POSTGRES_PASSWORD`, provider client secrets) should always be injected via environment variables or a secret manager.

@@ -1,8 +1,8 @@
 ---
 title: "Self-Hosted App Presets"
 description: "One-click OIDC and ForwardAuth presets for Grafana, Forgejo, Nextcloud, OpenCloud, Immich, Outline, and Portainer."
-section: "Guides"
-order: 36
+section: "Authentication & Integrations"
+order: 70
 ---
 
 In `v0.8.0`, `/admin/clients` includes built-in templates (also exposed headlessly via `GET /api/v1/admin/clients/presets` and `POST /api/v1/admin/clients/presets/{id}/render`) for common self-hosted applications.

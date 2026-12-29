@@ -1,8 +1,8 @@
 ---
 title: "Architecture"
 description: "Hexagonal 6-crate Rust workspace layout, transaction boundaries, and storage adapters."
-section: "Reference"
-order: 40
+section: "Reference & Operations"
+order: 100
 ---
 
 `idwick` follows a hexagonal (ports and adapters) architecture split into six Rust crates. Domain logic is isolated from HTTP and database I/O.

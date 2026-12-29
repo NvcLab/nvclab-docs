@@ -1,8 +1,8 @@
 ---
 title: "Operations & KEK Rotation"
 description: "Zero-downtime KEK rotation, JWKS signing key rotation, and health diagnostics."
-section: "Reference"
-order: 50
+section: "Reference & Operations"
+order: 110
 ---
 
 ## Diagnostics (`idwick doctor`)

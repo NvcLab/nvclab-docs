@@ -12,62 +12,169 @@ for (const doc of allDocs) {
     counts.set(key, (counts.get(key) ?? 0) + 1);
   }
 }
+
+const POPULAR_GUIDES = [
+  {
+    title: 'Single-Container SQLite Deploy',
+    desc: 'Zero-dependency ~15 MB RAM setup with embedded SQLite WAL.',
+    href: '/idwick/0.8.0/quickstart',
+    tag: 'Quickstart',
+  },
+  {
+    title: 'Production Self-Hosting',
+    desc: 'Isolated Docker networks, TRUSTED_PROXIES, Prometheus /metrics, offline GeoIP.',
+    href: '/idwick/0.8.0/self-hosting',
+    tag: 'Self-Host',
+  },
+  {
+    title: 'Caddy, Nginx & Traefik ForwardAuth',
+    desc: 'Protect internal homelab dashboards behind one idwick session.',
+    href: '/idwick/0.8.0/forward-auth',
+    tag: 'Proxy',
+  },
+  {
+    title: 'Grafana, Immich & Forgejo Presets',
+    desc: 'One-click OIDC templates including RFC 8252 native mobile schemes.',
+    href: '/idwick/0.8.0/presets',
+    tag: 'Presets',
+  },
+  {
+    title: 'Passkeys, Telegram & 2FA',
+    desc: 'WebAuthn Conditional UI, multi-bot Telegram auth, TOTP, and step-up AAL2.',
+    href: '/idwick/0.8.0/providers-and-mfa',
+    tag: 'Auth',
+  },
+  {
+    title: 'Zero-Downtime KEK & GitOps CLI',
+    desc: 'Online AES-256-GCM key rotation and deterministic config export/import.',
+    href: '/idwick/0.8.0/operations',
+    tag: 'Ops',
+  },
+];
 ---
 
 <BaseLayout
   title="NvcLab Docs — Technical Documentation"
-  description="Versioned, multi-project technical documentation for NvcLab software with llms.txt and raw Markdown endpoints."
+  description="Versioned, multi-project technical documentation for NvcLab software with Cmd+K search, llms.txt, and raw Markdown endpoints."
 >
   <header class="sticky top-0 z-40 border-b border-white/10 bg-[#0c0d11]/95 backdrop-blur-sm">
     <a
       href="#main-content"
-      class="sr-only focus:not-sr-only focus:fixed focus:start-4 focus:top-3 focus:z-50 focus:rounded-md focus:bg-emerald-400 focus:px-3 focus:py-2 focus:text-sm focus:font-semibold focus:text-zinc-950"
+      class="sr-only focus:not-sr-only focus:fixed focus:start-4 focus:top-3 focus:z-50 focus:rounded-md focus:bg-amber-400 focus:px-3 focus:py-2 focus:text-sm focus:font-semibold focus:text-zinc-950"
     >
       Skip to main content
     </a>
+
     <div class="mx-auto flex h-14 max-w-6xl items-center justify-between gap-4 px-4 sm:px-6 lg:px-8">
       <a href="/" class="inline-flex items-center gap-2.5 text-base font-semibold tracking-tight text-white">
         <img src="/brand/nvclab.svg" alt="" aria-hidden="true" width="24" height="24" class="size-6 rounded" />
         <span translate="no">NvcLab Docs</span>
       </a>
 
-      <nav aria-label="Primary navigation" class="flex items-center gap-4 font-mono text-xs text-zinc-400">
-        <a href="/llms.txt" class="hover:text-white">llms.txt</a>
-        <a href="/llms-full.txt" class="hover:text-white">llms-full.txt</a>
-        <a href="https://nvclab.com" target="_blank" rel="noreferrer" class="hover:text-white">nvclab.com</a>
-        <a href="https://github.com/NvcLab/nvclab-docs" target="_blank" rel="noreferrer" class="hover:text-white">GitHub</a>
-      </nav>
+      <div class="flex items-center gap-3">
+        <button
+          type="button"
+          data-open-search
+          class="inline-flex h-8 items-center gap-2 rounded-md border border-white/15 bg-[#13151c] px-2.5 font-mono text-xs text-zinc-400 transition-colors hover:border-white/25 hover:text-white focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-amber-400"
+        >
+          <svg class="size-3.5" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true">
+            <circle cx="11" cy="11" r="8" />
+            <path d="m21 21-4.3-4.3" />
+          </svg>
+          <span class="hidden sm:inline">Search docs...</span>
+          <kbd class="rounded border border-white/15 bg-[#0c0d11] px-1.5 py-0.5 text-[10px]">⌘K</kbd>
+        </button>
+
+        <nav aria-label="Primary navigation" class="hidden items-center gap-4 font-mono text-xs text-zinc-400 md:flex">
+          <a href="/llms.txt" class="hover:text-white">llms.txt</a>
+          <a href="https://nvclab.com" target="_blank" rel="noreferrer" class="hover:text-white">nvclab.com</a>
+          <a href="https://github.com/NvcLab/nvclab-docs" target="_blank" rel="noreferrer" class="hover:text-white">GitHub</a>
+        </nav>
+      </div>
     </div>
   </header>
 
-  <main id="main-content" class="mx-auto max-w-6xl px-4 py-12 sm:px-6 lg:px-8">
-    <section class="max-w-3xl space-y-4">
-      <p class="font-mono text-xs text-emerald-400">docs.nvclab.com</p>
-      <h1 class="text-3xl font-semibold tracking-tight text-white sm:text-5xl">
-        Versioned documentation for NvcLab projects.
-      </h1>
-      <p class="text-sm leading-relaxed text-zinc-400 sm:text-base">
-        Every guide is maintained as Markdown in GitHub, published under stable
-        <code class="rounded border border-white/10 bg-[#1a1d26] px-1.5 py-0.5 font-mono text-xs text-zinc-200">
-          /&lt;project&gt;/&lt;version&gt;/&lt;slug&gt;
-        </code>
-        routes, and mirrored in <a href="/llms.txt" class="text-amber-300 underline">llms.txt</a> for AI agents.
-      </p>
+  <main id="main-content" class="mx-auto max-w-6xl space-y-14 px-4 py-12 sm:px-6 lg:px-8">
+    <!-- Clerk-style Docs Hub Hero -->
+    <section class="grid grid-cols-1 items-start gap-8 lg:grid-cols-[minmax(0,1.25fr)_minmax(0,0.75fr)]">
+      <div class="space-y-4">
+        <p class="font-mono text-xs text-emerald-400">docs.nvclab.com</p>
+        <h1 class="text-3xl font-semibold tracking-tight text-white sm:text-5xl sm:leading-[1.08]">
+          Documentation for NvcLab software.
+        </h1>
+        <p class="max-w-2xl text-sm leading-relaxed text-zinc-400 sm:text-base">
+          Versioned, docs-as-code guides for self-hosting, OIDC integration, SDKs, and operations.
+          Every page is addressable by project and version
+          <code class="rounded border border-white/10 bg-[#1a1d26] px-1.5 py-0.5 font-mono text-xs text-zinc-200">
+            /&lt;project&gt;/&lt;version&gt;/&lt;slug&gt;
+          </code>
+          and published as raw Markdown for coding agents.
+        </p>
+
+        <div class="flex flex-wrap items-center gap-3 pt-1">
+          <button
+            type="button"
+            data-open-search
+            class="inline-flex h-10 w-full max-w-sm items-center justify-between gap-3 rounded-md border border-white/15 bg-[#13151c] px-3.5 text-sm text-zinc-400 transition-colors hover:border-amber-400/50 hover:text-zinc-200 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-amber-400"
+          >
+            <span class="inline-flex items-center gap-2">
+              <svg class="size-4 text-zinc-500" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true">
+                <circle cx="11" cy="11" r="8" />
+                <path d="m21 21-4.3-4.3" />
+              </svg>
+              <span>Search guides, flags, OIDC endpoints...</span>
+            </span>
+            <kbd class="rounded border border-white/15 bg-[#0c0d11] px-1.5 py-0.5 font-mono text-[11px]">⌘K</kbd>
+          </button>
+
+          <a
+            href="/idwick/0.8.0/quickstart"
+            class="inline-flex h-10 items-center rounded-md bg-amber-400 px-4 text-sm font-semibold text-zinc-950 transition-colors hover:bg-amber-300"
+          >
+            idwick Quickstart
+          </a>
+        </div>
+      </div>
+
+      <!-- AI / Agent Ready Card -->
+      <aside class="rounded-lg border border-white/10 bg-[#13151c] p-5">
+        <p class="font-mono text-xs text-emerald-400">AI & Coding Agents</p>
+        <h2 class="mt-1.5 text-sm font-semibold text-white">Machine-readable by default</h2>
+        <p class="mt-1.5 text-xs leading-relaxed text-zinc-400">
+          Point Claude Code, Cursor, or Antigravity directly at our static index or append
+          <code class="font-mono text-zinc-200">.md</code> to any documentation URL.
+        </p>
+        <div class="mt-4 space-y-1.5 font-mono text-xs">
+          <a href="/llms.txt" class="flex items-center justify-between rounded border border-white/10 bg-[#0c0d11] px-3 py-2 text-emerald-300 hover:border-emerald-400/50">
+            <span>GET /llms.txt</span>
+            <span class="text-zinc-500">index</span>
+          </a>
+          <a href="/llms-full.txt" class="flex items-center justify-between rounded border border-white/10 bg-[#0c0d11] px-3 py-2 text-emerald-300 hover:border-emerald-400/50">
+            <span>GET /llms-full.txt</span>
+            <span class="text-zinc-500">full corpus</span>
+          </a>
+          <a href="/idwick/0.8.0/overview.md" class="flex items-center justify-between rounded border border-white/10 bg-[#0c0d11] px-3 py-2 text-amber-300 hover:border-amber-400/50">
+            <span>GET /idwick/0.8.0/*.md</span>
+            <span class="text-zinc-500">raw page</span>
+          </a>
+        </div>
+      </aside>
     </section>
 
-    <section class="mt-12 space-y-4">
-      <div class="flex items-center justify-between border-b border-white/10 pb-3">
+    <!-- Documented Projects -->
+    <section class="space-y-4 border-t border-white/10 pt-10">
+      <div class="flex items-baseline justify-between gap-4">
         <h2 class="text-lg font-semibold text-white">Projects</h2>
-        <span class="font-mono text-xs text-zinc-400 tabular-nums">{PROJECTS.length} active</span>
+        <span class="font-mono text-xs text-zinc-400 tabular-nums">{PROJECTS.length} documented</span>
       </div>
 
       <div class="grid grid-cols-1 gap-4 md:grid-cols-2">
         {PROJECTS.map((project) => {
           const docCount = counts.get(`${project.id}/${project.latestVersion}`) ?? 0;
-          const entryUrl = `/${project.id}/${project.latestVersion}/${project.defaultSlug}`;
+          const base = `/${project.id}/${project.latestVersion}`;
           return (
             <article class="flex flex-col justify-between rounded-lg border border-white/10 bg-[#13151c] p-6">
-              <div class="space-y-3">
+              <div class="space-y-4">
                 <div class="flex items-center justify-between gap-3">
                   <div class="flex items-center gap-2.5">
                     <img
@@ -82,37 +189,48 @@ for (const doc of allDocs) {
                       {project.name}
                     </h3>
                   </div>
-                  <span class="rounded border border-amber-500/35 bg-amber-500/10 px-2 py-0.5 font-mono text-xs text-amber-300 tabular-nums">
-                    v{project.latestVersion}
-                  </span>
+                  <div class="flex items-center gap-2 font-mono text-xs">
+                    <span class="rounded border border-white/10 bg-[#0c0d11] px-2 py-0.5 text-zinc-400 tabular-nums">
+                      {docCount} guides
+                    </span>
+                    <span class="rounded border border-amber-500/35 bg-amber-500/10 px-2 py-0.5 text-amber-300 tabular-nums">
+                      v{project.latestVersion}
+                    </span>
+                  </div>
                 </div>
 
                 <p class="text-sm leading-relaxed text-zinc-400">{project.tagline}</p>
 
-                <div class="flex flex-wrap items-center gap-2 font-mono text-xs text-zinc-400">
-                  <span class="rounded border border-white/10 bg-[#0c0d11] px-2 py-0.5 tabular-nums">
-                    {docCount} pages
-                  </span>
-                  <span class="rounded border border-white/10 bg-[#0c0d11] px-2 py-0.5">
-                    /{project.id}/{project.latestVersion}/
-                  </span>
+                <div class="grid grid-cols-2 gap-2 font-mono text-xs">
+                  <a href={`${base}/quickstart`} class="rounded border border-white/10 bg-[#0c0d11] px-3 py-2 text-zinc-200 hover:border-amber-400/50">
+                    Quickstart →
+                  </a>
+                  <a href={`${base}/self-hosting`} class="rounded border border-white/10 bg-[#0c0d11] px-3 py-2 text-zinc-200 hover:border-amber-400/50">
+                    Self-Hosting →
+                  </a>
+                  <a href={`${base}/sdks`} class="rounded border border-white/10 bg-[#0c0d11] px-3 py-2 text-zinc-200 hover:border-amber-400/50">
+                    SDKs & OIDC →
+                  </a>
+                  <a href={`${base}/api-and-oidc`} class="rounded border border-white/10 bg-[#0c0d11] px-3 py-2 text-zinc-200 hover:border-amber-400/50">
+                    API Reference →
+                  </a>
                 </div>
               </div>
 
               <div class="mt-6 flex flex-wrap items-center justify-between gap-3 border-t border-white/10 pt-4">
                 <div class="flex items-center gap-3 font-mono text-xs text-zinc-400">
                   <a href={project.siteUrl} target="_blank" rel="noreferrer" class="hover:text-white">
-                    Site
+                    Product Site
                   </a>
                   <a href={project.repoUrl} target="_blank" rel="noreferrer" class="hover:text-white">
                     GitHub
                   </a>
                 </div>
                 <a
-                  href={entryUrl}
-                  class="inline-flex h-9 items-center rounded-md bg-amber-400 px-3.5 text-xs font-semibold text-zinc-950 transition-colors hover:bg-amber-300"
+                  href={`${base}/${project.defaultSlug}`}
+                  class="inline-flex h-8 items-center rounded-md bg-amber-400 px-3 text-xs font-semibold text-zinc-950 transition-colors hover:bg-amber-300"
                 >
-                  Open documentation
+                  Open docs
                 </a>
               </div>
             </article>
@@ -121,21 +239,35 @@ for (const doc of allDocs) {
       </div>
     </section>
 
-    <section class="mt-14 rounded-lg border border-white/10 bg-[#13151c] p-6">
-      <h2 class="text-base font-semibold text-white">Machine-readable endpoints (AI / LLM)</h2>
-      <p class="mt-1.5 text-sm text-zinc-400">
-        Every page is also published as raw Markdown by appending <code class="font-mono text-xs text-zinc-200">.md</code> to its URL.
-      </p>
-      <div class="mt-4 grid grid-cols-1 gap-2 font-mono text-xs sm:grid-cols-3">
-        <a href="/llms.txt" class="rounded border border-white/10 bg-[#0c0d11] px-3 py-2 text-emerald-300 hover:border-emerald-400/50">
-          GET /llms.txt
+    <!-- Popular Guides Grid -->
+    <section class="space-y-4 border-t border-white/10 pt-10">
+      <div class="flex items-baseline justify-between gap-4">
+        <h2 class="text-lg font-semibold text-white">Popular guides</h2>
+        <a href="/idwick/0.8.0/overview" class="font-mono text-xs text-amber-300 hover:underline">
+          Browse all idwick v0.8.0 docs →
         </a>
-        <a href="/llms-full.txt" class="rounded border border-white/10 bg-[#0c0d11] px-3 py-2 text-emerald-300 hover:border-emerald-400/50">
-          GET /llms-full.txt
-        </a>
-        <a href="/idwick/0.8.0/overview.md" class="rounded border border-white/10 bg-[#0c0d11] px-3 py-2 text-amber-300 hover:border-amber-400/50">
-          GET /idwick/0.8.0/overview.md
-        </a>
+      </div>
+
+      <div class="grid grid-cols-1 gap-px overflow-hidden rounded-lg border border-white/10 bg-white/10 sm:grid-cols-2 lg:grid-cols-3">
+        {POPULAR_GUIDES.map((guide) => (
+          <a
+            href={guide.href}
+            class="group flex flex-col justify-between bg-[#13151c] p-5 transition-colors hover:bg-[#1a1d26]"
+          >
+            <div>
+              <span class="rounded border border-white/10 bg-[#0c0d11] px-2 py-0.5 font-mono text-[11px] text-amber-300">
+                {guide.tag}
+              </span>
+              <h3 class="mt-3 text-sm font-semibold text-white group-hover:text-amber-200">
+                {guide.title}
+              </h3>
+              <p class="mt-1.5 text-xs leading-relaxed text-zinc-400">{guide.desc}</p>
+            </div>
+            <span class="mt-4 font-mono text-xs text-zinc-500 group-hover:text-white">
+              {guide.href}
+            </span>
+          </a>
+        ))}
       </div>
     </section>
   </main>

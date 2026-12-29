@@ -1,8 +1,8 @@
 ---
 title: "Security Model"
 description: "Core cryptographic and protocol guarantees enforced by idwick."
-section: "Reference"
-order: 60
+section: "Reference & Operations"
+order: 120
 ---
 
 ## Protocol & cryptographic guarantees

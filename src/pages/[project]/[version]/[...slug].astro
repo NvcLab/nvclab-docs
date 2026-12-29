@@ -69,15 +69,27 @@ const editUrl = `https://github.com/NvcLab/nvclab-docs/edit/main/src/content/doc
       Skip to main content
     </a>
 
-    <div class="mx-auto flex h-14 max-w-7xl items-center justify-between gap-4 px-4 sm:px-6 lg:px-8">
-      <div class="flex min-w-0 items-center gap-3">
+    <div class="mx-auto flex h-14 max-w-7xl items-center justify-between gap-3 px-4 sm:px-6 lg:px-8">
+      <div class="flex min-w-0 items-center gap-2.5">
+        <button
+          type="button"
+          id="mobile-sidebar-toggle"
+          aria-expanded="false"
+          aria-controls="docs-sidebar"
+          aria-label="Toggle documentation menu"
+          class="inline-flex size-8 items-center justify-center rounded border border-white/15 bg-[#13151c] text-zinc-300 lg:hidden"
+        >
+          <svg class="size-4" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true">
+            <path d="M4 6h16M4 12h16M4 18h16" />
+          </svg>
+        </button>
+
         <a href="/" class="inline-flex shrink-0 items-center gap-2 text-sm font-semibold text-white">
           <img src="/brand/nvclab.svg" alt="" aria-hidden="true" width="22" height="22" class="size-5.5 rounded" />
           <span translate="no" class="hidden sm:inline">NvcLab Docs</span>
         </a>
         <span class="text-zinc-600" aria-hidden="true">/</span>
 
-        <!-- Project selector -->
         <label for="project-select" class="sr-only">Select project</label>
         <select
           id="project-select"
@@ -91,7 +103,6 @@ const editUrl = `https://github.com/NvcLab/nvclab-docs/edit/main/src/content/doc
           ))}
         </select>
 
-        <!-- Version selector -->
         {project && (
           <>
             <label for="version-select" class="sr-only">Select version</label>
@@ -110,13 +121,23 @@ const editUrl = `https://github.com/NvcLab/nvclab-docs/edit/main/src/content/doc
         )}
       </div>
 
-      <div class="flex items-center gap-3 font-mono text-xs text-zinc-400">
-        <a href={rawMdUrl} class="rounded border border-white/10 bg-[#13151c] px-2 py-1 hover:text-white">
-          .md
-        </a>
-        <a href="/llms.txt" class="hidden hover:text-white sm:inline">llms.txt</a>
+      <div class="flex items-center gap-2.5 font-mono text-xs text-zinc-400">
+        <button
+          type="button"
+          data-open-search
+          class="inline-flex h-8 items-center gap-2 rounded border border-white/15 bg-[#13151c] px-2.5 text-zinc-300 hover:border-white/25 hover:text-white"
+        >
+          <svg class="size-3.5" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true">
+            <circle cx="11" cy="11" r="8" />
+            <path d="m21 21-4.3-4.3" />
+          </svg>
+          <span class="hidden sm:inline">Search</span>
+          <kbd class="rounded border border-white/15 bg-[#0c0d11] px-1 text-[10px]">⌘K</kbd>
+        </button>
+
+        <a href="/llms.txt" class="hidden hover:text-white md:inline">llms.txt</a>
         {project && (
-          <a href={project.repoUrl} target="_blank" rel="noreferrer" class="hover:text-white">
+          <a href={project.repoUrl} target="_blank" rel="noreferrer" class="hidden hover:text-white sm:inline">
             GitHub
           </a>
         )}
@@ -124,13 +145,17 @@ const editUrl = `https://github.com/NvcLab/nvclab-docs/edit/main/src/content/doc
     </div>
   </header>
 
-  <div class="mx-auto grid max-w-7xl grid-cols-1 gap-8 px-4 py-8 sm:px-6 lg:grid-cols-[240px_minmax(0,1fr)_200px] lg:px-8">
+  <div class="mx-auto grid max-w-7xl grid-cols-1 gap-8 px-4 py-8 sm:px-6 lg:grid-cols-[250px_minmax(0,1fr)_210px] lg:px-8">
     <!-- Left Sidebar -->
-    <aside aria-label="Documentation navigation" class="lg:sticky lg:top-20 lg:self-start">
-      <nav class="space-y-5">
+    <aside
+      id="docs-sidebar"
+      aria-label="Documentation navigation"
+      class="hidden lg:sticky lg:top-20 lg:block lg:max-h-[calc(100dvh-6rem)] lg:self-start lg:overflow-y-auto lg:pe-2"
+    >
+      <nav class="space-y-6">
         {[...sections.entries()].map(([sectionName, items]) => (
           <div class="space-y-1.5">
-            <p class="font-mono text-[11px] font-semibold uppercase tracking-wider text-zinc-500">
+            <p class="px-2.5 font-mono text-[11px] font-semibold uppercase tracking-wider text-zinc-500">
               {sectionName}
             </p>
             <ul class="space-y-0.5">
@@ -163,18 +188,40 @@ const editUrl = `https://github.com/NvcLab/nvclab-docs/edit/main/src/content/doc
     <!-- Main Content -->
     <main id="main-content" data-pagefind-body class="min-w-0">
       <div class="border-b border-white/10 pb-6">
-        <div class="flex flex-wrap items-center gap-2 font-mono text-xs text-zinc-400">
-          <span translate="no">{project?.name ?? projectId}</span>
-          <span aria-hidden="true">/</span>
-          <span class="text-amber-300 tabular-nums">v{version}</span>
-          <span aria-hidden="true">/</span>
-          <span>{entry.data.section}</span>
+        <div class="flex flex-wrap items-center justify-between gap-3">
+          <div class="flex flex-wrap items-center gap-2 font-mono text-xs text-zinc-400">
+            <span translate="no">{project?.name ?? projectId}</span>
+            <span aria-hidden="true">/</span>
+            <span class="text-amber-300 tabular-nums">v{version}</span>
+            <span aria-hidden="true">/</span>
+            <span>{entry.data.section}</span>
+          </div>
+
+          <div class="flex items-center gap-2 font-mono text-xs">
+            <button
+              type="button"
+              id="copy-markdown-btn"
+              data-md-url={rawMdUrl}
+              class="inline-flex h-7 items-center gap-1.5 rounded border border-white/15 bg-[#13151c] px-2.5 text-zinc-300 transition-colors hover:border-amber-400/50 hover:text-white"
+            >
+              <span>Copy as Markdown</span>
+            </button>
+            <a
+              href={rawMdUrl}
+              class="inline-flex h-7 items-center rounded border border-white/10 bg-[#0c0d11] px-2 text-zinc-400 hover:text-white"
+            >
+              .md
+            </a>
+          </div>
         </div>
-        <h1 class="mt-2 text-3xl font-semibold tracking-tight text-white">
+
+        <h1 class="mt-3 text-3xl font-semibold tracking-tight text-white">
           {entry.data.title}
         </h1>
         <p class="mt-2 text-sm leading-relaxed text-zinc-400">{entry.data.description}</p>
       </div>
+
+      <div id="copy-live-status" role="status" aria-live="polite" class="sr-only"></div>
 
       <article class="doc-prose mt-6">
         <Content />
@@ -232,7 +279,7 @@ const editUrl = `https://github.com/NvcLab/nvclab-docs/edit/main/src/content/doc
           <ul class="space-y-1.5 text-xs">
             {tocHeadings.map((heading) => (
               <li class={heading.depth === 3 ? 'ps-3' : ''}>
-                <a href={`#${heading.slug}`} class="text-zinc-400 hover:text-white">
+                <a href={`#${heading.slug}`} class="text-zinc-400 transition-colors hover:text-white">
                   {heading.text}
                 </a>
               </li>
@@ -242,4 +289,69 @@ const editUrl = `https://github.com/NvcLab/nvclab-docs/edit/main/src/content/doc
       )}
     </aside>
   </div>
+
+  <script is:inline>
+    (() => {
+      const liveStatus = document.getElementById('copy-live-status');
+
+      // Mobile sidebar toggle
+      const toggleBtn = document.getElementById('mobile-sidebar-toggle');
+      const sidebar = document.getElementById('docs-sidebar');
+      if (toggleBtn && sidebar) {
+        toggleBtn.addEventListener('click', () => {
+          const open = sidebar.classList.toggle('hidden');
+          toggleBtn.setAttribute('aria-expanded', String(!open));
+        });
+      }
+
+      // Copy page as Markdown
+      const copyMdBtn = document.getElementById('copy-markdown-btn');
+      if (copyMdBtn) {
+        copyMdBtn.addEventListener('click', async () => {
+          const url = copyMdBtn.getAttribute('data-md-url');
+          if (!url) return;
+          try {
+            const res = await fetch(url);
+            const text = await res.text();
+            await navigator.clipboard.writeText(text);
+            copyMdBtn.textContent = 'Copied Markdown';
+            if (liveStatus) liveStatus.textContent = 'Copied page as Markdown';
+            setTimeout(() => {
+              copyMdBtn.textContent = 'Copy as Markdown';
+            }, 1800);
+          } catch {
+            copyMdBtn.textContent = 'Copy failed';
+          }
+        });
+      }
+
+      // Inject one-click Copy button on every <pre> code block
+      document.querySelectorAll('.doc-prose pre').forEach((pre) => {
+        const wrapper = document.createElement('div');
+        wrapper.className = 'relative group';
+        pre.parentNode?.insertBefore(wrapper, pre);
+        wrapper.appendChild(pre);
+
+        const btn = document.createElement('button');
+        btn.type = 'button';
+        btn.textContent = 'Copy';
+        btn.className =
+          'absolute end-2.5 top-2.5 rounded border border-white/15 bg-[#0c0d11]/90 px-2 py-1 font-mono text-[11px] text-zinc-300 opacity-85 transition-opacity hover:border-amber-400/50 hover:text-white group-hover:opacity-100';
+        btn.addEventListener('click', async () => {
+          const code = pre.querySelector('code')?.textContent || pre.textContent || '';
+          try {
+            await navigator.clipboard.writeText(code);
+            btn.textContent = 'Copied';
+            if (liveStatus) liveStatus.textContent = 'Code copied to clipboard';
+            setTimeout(() => {
+              btn.textContent = 'Copy';
+            }, 1600);
+          } catch {
+            btn.textContent = 'Error';
+          }
+        });
+        wrapper.appendChild(btn);
+      });
+    })();
+  </script>
 </BaseLayout>

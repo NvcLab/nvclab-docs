@@ -1,8 +1,8 @@
 ---
 title: "SDKs & OIDC Clients"
 description: "Integrate idwick with TypeScript, Python (FastAPI), Rust (Axum), or any standard OIDC 1.0 client."
-section: "Guides"
-order: 35
+section: "Authentication & Integrations"
+order: 80
 ---
 
 `idwick` exposes a standard OpenID Connect 1.0 / OAuth 2.1 Discovery endpoint at `/.well-known/openid-configuration` alongside thin official SDKs generated from its OpenAPI 3.1 schema.

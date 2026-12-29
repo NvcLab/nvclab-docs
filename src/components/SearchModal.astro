@@ -1,0 +1,179 @@
+<div
+  id="search-modal"
+  role="dialog"
+  aria-modal="true"
+  aria-label="Search documentation"
+  class="fixed inset-0 z-50 hidden items-start justify-center bg-black/75 px-4 pt-20 backdrop-blur-xs"
+>
+  <div class="w-full max-w-xl overflow-hidden rounded-lg border border-white/15 bg-[#13151c] shadow-2xl">
+    <div class="flex items-center gap-3 border-b border-white/10 px-4 py-3">
+      <svg class="size-4 shrink-0 text-zinc-400" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true">
+        <circle cx="11" cy="11" r="8" />
+        <path d="m21 21-4.3-4.3" />
+      </svg>
+      <input
+        id="search-input"
+        type="search"
+        autocomplete="off"
+        placeholder="Search docs, CLI commands, OIDC endpoints..."
+        class="w-full bg-transparent text-sm text-white placeholder:text-zinc-500 focus:outline-none"
+      />
+      <kbd class="rounded border border-white/15 bg-[#0c0d11] px-1.5 py-0.5 font-mono text-[11px] text-zinc-400">
+        ESC
+      </kbd>
+    </div>
+
+    <div
+      id="search-results"
+      role="listbox"
+      aria-label="Search results"
+      class="max-h-96 divide-y divide-white/10 overflow-y-auto"
+    >
+      <div class="px-4 py-6 text-center font-mono text-xs text-zinc-500">
+        Type to search across all indexed documentation pages.
+      </div>
+    </div>
+
+    <div class="flex items-center justify-between border-t border-white/10 bg-[#0c0d11] px-4 py-2 font-mono text-[11px] text-zinc-500">
+      <span>Powered by Pagefind (static index)</span>
+      <div class="flex items-center gap-3">
+        <span>↑↓ navigate</span>
+        <span>↵ open</span>
+      </div>
+    </div>
+  </div>
+</div>
+
+<script is:inline>
+  (() => {
+    const modal = document.getElementById('search-modal');
+    const input = document.getElementById('search-input');
+    const resultsEl = document.getElementById('search-results');
+    if (!modal || !input || !resultsEl) return;
+
+    let pagefind = null;
+    let activeIdx = -1;
+    let currentItems = [];
+
+    async function ensurePagefind() {
+      if (pagefind) return pagefind;
+      try {
+        pagefind = await import('/pagefind/pagefind.js');
+        if (typeof pagefind.init === 'function') await pagefind.init();
+      } catch {
+        pagefind = null;
+      }
+      return pagefind;
+    }
+
+    function openModal() {
+      modal.classList.remove('hidden');
+      modal.classList.add('flex');
+      input.focus();
+      input.select();
+      void ensurePagefind();
+    }
+
+    function closeModal() {
+      modal.classList.add('hidden');
+      modal.classList.remove('flex');
+      activeIdx = -1;
+    }
+
+    function renderItems(items) {
+      currentItems = items;
+      activeIdx = items.length > 0 ? 0 : -1;
+      if (items.length === 0) {
+        resultsEl.innerHTML =
+          '<div class="px-4 py-6 text-center font-mono text-xs text-zinc-500">No matching documentation pages.</div>';
+        return;
+      }
+      resultsEl.innerHTML = items
+        .map(
+          (item, i) => `
+          <a
+            href="${item.url}"
+            role="option"
+            aria-selected="${i === 0}"
+            data-idx="${i}"
+            class="block px-4 py-3 transition-colors ${i === 0 ? 'bg-[#1a1d26]' : 'hover:bg-[#1a1d26]/60'}"
+          >
+            <div class="flex items-center justify-between gap-2">
+              <span class="text-sm font-medium text-white">${item.title}</span>
+              <span class="font-mono text-[11px] text-amber-300">${item.url}</span>
+            </div>
+            <p class="mt-1 line-clamp-2 text-xs text-zinc-400">${item.excerpt}</p>
+          </a>`,
+        )
+        .join('');
+    }
+
+    function updateHighlight() {
+      const links = resultsEl.querySelectorAll('a[data-idx]');
+      links.forEach((el, idx) => {
+        const selected = idx === activeIdx;
+        el.setAttribute('aria-selected', String(selected));
+        el.classList.toggle('bg-[#1a1d26]', selected);
+      });
+    }
+
+    document.querySelectorAll('[data-open-search]').forEach((btn) => {
+      btn.addEventListener('click', openModal);
+    });
+
+    modal.addEventListener('click', (e) => {
+      if (e.target === modal) closeModal();
+    });
+
+    document.addEventListener('keydown', (e) => {
+      if ((e.metaKey || e.ctrlKey) && e.key.toLowerCase() === 'k') {
+        e.preventDefault();
+        if (modal.classList.contains('hidden')) openModal();
+        else closeModal();
+        return;
+      }
+      if (modal.classList.contains('hidden')) return;
+      if (e.key === 'Escape') {
+        e.preventDefault();
+        closeModal();
+      } else if (e.key === 'ArrowDown' && currentItems.length > 0) {
+        e.preventDefault();
+        activeIdx = (activeIdx + 1) % currentItems.length;
+        updateHighlight();
+      } else if (e.key === 'ArrowUp' && currentItems.length > 0) {
+        e.preventDefault();
+        activeIdx = (activeIdx - 1 + currentItems.length) % currentItems.length;
+        updateHighlight();
+      } else if (e.key === 'Enter' && activeIdx >= 0 && currentItems[activeIdx]) {
+        e.preventDefault();
+        window.location.href = currentItems[activeIdx].url;
+      }
+    });
+
+    input.addEventListener('input', async () => {
+      const q = input.value.trim();
+      if (!q) {
+        currentItems = [];
+        activeIdx = -1;
+        resultsEl.innerHTML =
+          '<div class="px-4 py-6 text-center font-mono text-xs text-zinc-500">Type to search across all indexed documentation pages.</div>';
+        return;
+      }
+      const pf = await ensurePagefind();
+      if (!pf) {
+        resultsEl.innerHTML =
+          '<div class="px-4 py-6 text-center font-mono text-xs text-zinc-500">Search index is generated on production build.</div>';
+        return;
+      }
+      const search = await pf.search(q);
+      const top = await Promise.all(search.results.slice(0, 8).map((r) => r.data()));
+      renderItems(
+        top.map((d) => ({
+          url: d.url,
+          title: d.meta?.title || d.url,
+          excerpt: d.excerpt || '',
+        })),
+      );
+    });
+  })();
+</script>
