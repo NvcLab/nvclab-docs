@@ -1,0 +1,245 @@
+---
+import { getCollection, render } from 'astro:content';
+import BaseLayout from '@/layouts/BaseLayout.astro';
+import { PROJECTS, getProject, parseDocId } from '@/config/projects';
+
+export async function getStaticPaths() {
+  const docs = await getCollection('docs', ({ data }) => !data.draft);
+  return docs
+    .map((entry) => {
+      const parsed = parseDocId(entry.id);
+      if (!parsed) return null;
+      return {
+        params: {
+          project: parsed.project,
+          version: parsed.version,
+          slug: parsed.slug,
+        },
+        props: {
+          entry,
+          projectId: parsed.project,
+          version: parsed.version,
+          slug: parsed.slug,
+        },
+      };
+    })
+    .filter((item): item is NonNullable<typeof item> => item !== null);
+}
+
+const { entry, projectId, version, slug } = Astro.props;
+const project = getProject(projectId);
+const { Content, headings } = await render(entry);
+
+const allDocs = await getCollection('docs', ({ data }) => !data.draft);
+const versionDocs = allDocs
+  .map((doc) => {
+    const parsed = parseDocId(doc.id);
+    if (!parsed || parsed.project !== projectId || parsed.version !== version) return null;
+    return { doc, slug: parsed.slug };
+  })
+  .filter((item): item is NonNullable<typeof item> => item !== null)
+  .sort((a, b) => a.doc.data.order - b.doc.data.order || a.slug.localeCompare(b.slug));
+
+const sections = new Map<string, typeof versionDocs>();
+for (const item of versionDocs) {
+  const sec = item.doc.data.section;
+  const list = sections.get(sec) ?? [];
+  list.push(item);
+  sections.set(sec, list);
+}
+
+const currentIdx = versionDocs.findIndex((item) => item.slug === slug);
+const prevDoc = currentIdx > 0 ? versionDocs[currentIdx - 1] : null;
+const nextDoc = currentIdx >= 0 && currentIdx < versionDocs.length - 1 ? versionDocs[currentIdx + 1] : null;
+
+const tocHeadings = headings.filter((h) => h.depth === 2 || h.depth === 3);
+const rawMdUrl = `/${projectId}/${version}/${slug}.md`;
+const editUrl = `https://github.com/NvcLab/nvclab-docs/edit/main/src/content/docs/${projectId}/${version}/${slug}.md`;
+---
+
+<BaseLayout
+  title={`${entry.data.title} — ${project?.name ?? projectId} v${version} | NvcLab Docs`}
+  description={entry.data.description}
+>
+  <header class="sticky top-0 z-40 border-b border-white/10 bg-[#0c0d11]/95 backdrop-blur-sm">
+    <a
+      href="#main-content"
+      class="sr-only focus:not-sr-only focus:fixed focus:start-4 focus:top-3 focus:z-50 focus:rounded-md focus:bg-amber-400 focus:px-3 focus:py-2 focus:text-sm focus:font-semibold focus:text-zinc-950"
+    >
+      Skip to main content
+    </a>
+
+    <div class="mx-auto flex h-14 max-w-7xl items-center justify-between gap-4 px-4 sm:px-6 lg:px-8">
+      <div class="flex min-w-0 items-center gap-3">
+        <a href="/" class="inline-flex shrink-0 items-center gap-2 text-sm font-semibold text-white">
+          <img src="/brand/nvclab.svg" alt="" aria-hidden="true" width="22" height="22" class="size-5.5 rounded" />
+          <span translate="no" class="hidden sm:inline">NvcLab Docs</span>
+        </a>
+        <span class="text-zinc-600" aria-hidden="true">/</span>
+
+        <!-- Project selector -->
+        <label for="project-select" class="sr-only">Select project</label>
+        <select
+          id="project-select"
+          onchange="if (this.value) window.location.href = this.value;"
+          class="rounded border border-white/15 bg-[#13151c] px-2 py-1 font-mono text-xs text-white focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-amber-400"
+        >
+          {PROJECTS.map((p) => (
+            <option value={`/${p.id}/${p.latestVersion}/${p.defaultSlug}`} selected={p.id === projectId}>
+              {p.name}
+            </option>
+          ))}
+        </select>
+
+        <!-- Version selector -->
+        {project && (
+          <>
+            <label for="version-select" class="sr-only">Select version</label>
+            <select
+              id="version-select"
+              onchange="if (this.value) window.location.href = this.value;"
+              class="rounded border border-amber-500/35 bg-amber-500/10 px-2 py-1 font-mono text-xs text-amber-300 tabular-nums focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-amber-400"
+            >
+              {project.versions.map((v) => (
+                <option value={`/${project.id}/${v}/${project.defaultSlug}`} selected={v === version}>
+                  v{v}
+                </option>
+              ))}
+            </select>
+          </>
+        )}
+      </div>
+
+      <div class="flex items-center gap-3 font-mono text-xs text-zinc-400">
+        <a href={rawMdUrl} class="rounded border border-white/10 bg-[#13151c] px-2 py-1 hover:text-white">
+          .md
+        </a>
+        <a href="/llms.txt" class="hidden hover:text-white sm:inline">llms.txt</a>
+        {project && (
+          <a href={project.repoUrl} target="_blank" rel="noreferrer" class="hover:text-white">
+            GitHub
+          </a>
+        )}
+      </div>
+    </div>
+  </header>
+
+  <div class="mx-auto grid max-w-7xl grid-cols-1 gap-8 px-4 py-8 sm:px-6 lg:grid-cols-[240px_minmax(0,1fr)_200px] lg:px-8">
+    <!-- Left Sidebar -->
+    <aside aria-label="Documentation navigation" class="lg:sticky lg:top-20 lg:self-start">
+      <nav class="space-y-5">
+        {[...sections.entries()].map(([sectionName, items]) => (
+          <div class="space-y-1.5">
+            <p class="font-mono text-[11px] font-semibold uppercase tracking-wider text-zinc-500">
+              {sectionName}
+            </p>
+            <ul class="space-y-0.5">
+              {items.map((item) => {
+                const active = item.slug === slug;
+                const href = `/${projectId}/${version}/${item.slug}`;
+                return (
+                  <li>
+                    <a
+                      href={href}
+                      aria-current={active ? 'page' : undefined}
+                      class:list={[
+                        'block rounded-md px-2.5 py-1.5 text-sm transition-colors',
+                        active
+                          ? 'bg-[#1a1d26] font-medium text-amber-300'
+                          : 'text-zinc-400 hover:bg-[#13151c] hover:text-white',
+                      ]}
+                    >
+                      {item.doc.data.title}
+                    </a>
+                  </li>
+                );
+              })}
+            </ul>
+          </div>
+        ))}
+      </nav>
+    </aside>
+
+    <!-- Main Content -->
+    <main id="main-content" data-pagefind-body class="min-w-0">
+      <div class="border-b border-white/10 pb-6">
+        <div class="flex flex-wrap items-center gap-2 font-mono text-xs text-zinc-400">
+          <span translate="no">{project?.name ?? projectId}</span>
+          <span aria-hidden="true">/</span>
+          <span class="text-amber-300 tabular-nums">v{version}</span>
+          <span aria-hidden="true">/</span>
+          <span>{entry.data.section}</span>
+        </div>
+        <h1 class="mt-2 text-3xl font-semibold tracking-tight text-white">
+          {entry.data.title}
+        </h1>
+        <p class="mt-2 text-sm leading-relaxed text-zinc-400">{entry.data.description}</p>
+      </div>
+
+      <article class="doc-prose mt-6">
+        <Content />
+      </article>
+
+      <div class="mt-10 flex flex-wrap items-center justify-between gap-3 border-t border-white/10 pt-5 font-mono text-xs text-zinc-400">
+        <a href={editUrl} target="_blank" rel="noreferrer" class="hover:text-white">
+          Edit this page on GitHub
+        </a>
+        <a href={rawMdUrl} class="hover:text-amber-300">
+          View raw Markdown ({slug}.md)
+        </a>
+      </div>
+
+      {(prevDoc || nextDoc) && (
+        <nav
+          aria-label="Pagination"
+          class="mt-6 grid grid-cols-1 gap-3 border-t border-white/10 pt-6 sm:grid-cols-2"
+        >
+          {prevDoc ? (
+            <a
+              href={`/${projectId}/${version}/${prevDoc.slug}`}
+              class="rounded-lg border border-white/10 bg-[#13151c] p-4 transition-colors hover:border-amber-400/40"
+            >
+              <span class="block font-mono text-xs text-zinc-500">Previous</span>
+              <span class="mt-1 block text-sm font-medium text-white">
+                {prevDoc.doc.data.title}
+              </span>
+            </a>
+          ) : (
+            <div />
+          )}
+          {nextDoc && (
+            <a
+              href={`/${projectId}/${version}/${nextDoc.slug}`}
+              class="rounded-lg border border-white/10 bg-[#13151c] p-4 text-end transition-colors hover:border-amber-400/40"
+            >
+              <span class="block font-mono text-xs text-zinc-500">Next</span>
+              <span class="mt-1 block text-sm font-medium text-white">
+                {nextDoc.doc.data.title}
+              </span>
+            </a>
+          )}
+        </nav>
+      )}
+    </main>
+
+    <!-- Right TOC -->
+    <aside aria-label="On this page" class="hidden lg:sticky lg:top-20 lg:block lg:self-start">
+      {tocHeadings.length > 0 && (
+        <div class="space-y-2 border-s border-white/10 ps-4">
+          <p class="font-mono text-[11px] font-semibold uppercase tracking-wider text-zinc-500">
+            On this page
+          </p>
+          <ul class="space-y-1.5 text-xs">
+            {tocHeadings.map((heading) => (
+              <li class={heading.depth === 3 ? 'ps-3' : ''}>
+                <a href={`#${heading.slug}`} class="text-zinc-400 hover:text-white">
+                  {heading.text}
+                </a>
+              </li>
+            ))}
+          </ul>
+        </div>
+      )}
+    </aside>
+  </div>
+</BaseLayout>

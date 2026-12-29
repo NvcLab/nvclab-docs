@@ -1,0 +1,142 @@
+---
+import { getCollection } from 'astro:content';
+import BaseLayout from '@/layouts/BaseLayout.astro';
+import { PROJECTS, parseDocId } from '@/config/projects';
+
+const allDocs = await getCollection('docs', ({ data }) => !data.draft);
+const counts = new Map<string, number>();
+for (const doc of allDocs) {
+  const parsed = parseDocId(doc.id);
+  if (parsed) {
+    const key = `${parsed.project}/${parsed.version}`;
+    counts.set(key, (counts.get(key) ?? 0) + 1);
+  }
+}
+---
+
+<BaseLayout
+  title="NvcLab Docs — Technical Documentation"
+  description="Versioned, multi-project technical documentation for NvcLab software with llms.txt and raw Markdown endpoints."
+>
+  <header class="sticky top-0 z-40 border-b border-white/10 bg-[#0c0d11]/95 backdrop-blur-sm">
+    <a
+      href="#main-content"
+      class="sr-only focus:not-sr-only focus:fixed focus:start-4 focus:top-3 focus:z-50 focus:rounded-md focus:bg-emerald-400 focus:px-3 focus:py-2 focus:text-sm focus:font-semibold focus:text-zinc-950"
+    >
+      Skip to main content
+    </a>
+    <div class="mx-auto flex h-14 max-w-6xl items-center justify-between gap-4 px-4 sm:px-6 lg:px-8">
+      <a href="/" class="inline-flex items-center gap-2.5 text-base font-semibold tracking-tight text-white">
+        <img src="/brand/nvclab.svg" alt="" aria-hidden="true" width="24" height="24" class="size-6 rounded" />
+        <span translate="no">NvcLab Docs</span>
+      </a>
+
+      <nav aria-label="Primary navigation" class="flex items-center gap-4 font-mono text-xs text-zinc-400">
+        <a href="/llms.txt" class="hover:text-white">llms.txt</a>
+        <a href="/llms-full.txt" class="hover:text-white">llms-full.txt</a>
+        <a href="https://nvclab.com" target="_blank" rel="noreferrer" class="hover:text-white">nvclab.com</a>
+        <a href="https://github.com/NvcLab/nvclab-docs" target="_blank" rel="noreferrer" class="hover:text-white">GitHub</a>
+      </nav>
+    </div>
+  </header>
+
+  <main id="main-content" class="mx-auto max-w-6xl px-4 py-12 sm:px-6 lg:px-8">
+    <section class="max-w-3xl space-y-4">
+      <p class="font-mono text-xs text-emerald-400">docs.nvclab.com</p>
+      <h1 class="text-3xl font-semibold tracking-tight text-white sm:text-5xl">
+        Versioned documentation for NvcLab projects.
+      </h1>
+      <p class="text-sm leading-relaxed text-zinc-400 sm:text-base">
+        Every guide is maintained as Markdown in GitHub, published under stable
+        <code class="rounded border border-white/10 bg-[#1a1d26] px-1.5 py-0.5 font-mono text-xs text-zinc-200">
+          /&lt;project&gt;/&lt;version&gt;/&lt;slug&gt;
+        </code>
+        routes, and mirrored in <a href="/llms.txt" class="text-amber-300 underline">llms.txt</a> for AI agents.
+      </p>
+    </section>
+
+    <section class="mt-12 space-y-4">
+      <div class="flex items-center justify-between border-b border-white/10 pb-3">
+        <h2 class="text-lg font-semibold text-white">Projects</h2>
+        <span class="font-mono text-xs text-zinc-400 tabular-nums">{PROJECTS.length} active</span>
+      </div>
+
+      <div class="grid grid-cols-1 gap-4 md:grid-cols-2">
+        {PROJECTS.map((project) => {
+          const docCount = counts.get(`${project.id}/${project.latestVersion}`) ?? 0;
+          const entryUrl = `/${project.id}/${project.latestVersion}/${project.defaultSlug}`;
+          return (
+            <article class="flex flex-col justify-between rounded-lg border border-white/10 bg-[#13151c] p-6">
+              <div class="space-y-3">
+                <div class="flex items-center justify-between gap-3">
+                  <div class="flex items-center gap-2.5">
+                    <img
+                      src={`/brand/${project.id}.svg`}
+                      alt=""
+                      aria-hidden="true"
+                      width="24"
+                      height="24"
+                      class="size-6 object-contain"
+                    />
+                    <h3 translate="no" class="text-lg font-semibold text-white">
+                      {project.name}
+                    </h3>
+                  </div>
+                  <span class="rounded border border-amber-500/35 bg-amber-500/10 px-2 py-0.5 font-mono text-xs text-amber-300 tabular-nums">
+                    v{project.latestVersion}
+                  </span>
+                </div>
+
+                <p class="text-sm leading-relaxed text-zinc-400">{project.tagline}</p>
+
+                <div class="flex flex-wrap items-center gap-2 font-mono text-xs text-zinc-400">
+                  <span class="rounded border border-white/10 bg-[#0c0d11] px-2 py-0.5 tabular-nums">
+                    {docCount} pages
+                  </span>
+                  <span class="rounded border border-white/10 bg-[#0c0d11] px-2 py-0.5">
+                    /{project.id}/{project.latestVersion}/
+                  </span>
+                </div>
+              </div>
+
+              <div class="mt-6 flex flex-wrap items-center justify-between gap-3 border-t border-white/10 pt-4">
+                <div class="flex items-center gap-3 font-mono text-xs text-zinc-400">
+                  <a href={project.siteUrl} target="_blank" rel="noreferrer" class="hover:text-white">
+                    Site
+                  </a>
+                  <a href={project.repoUrl} target="_blank" rel="noreferrer" class="hover:text-white">
+                    GitHub
+                  </a>
+                </div>
+                <a
+                  href={entryUrl}
+                  class="inline-flex h-9 items-center rounded-md bg-amber-400 px-3.5 text-xs font-semibold text-zinc-950 transition-colors hover:bg-amber-300"
+                >
+                  Open documentation
+                </a>
+              </div>
+            </article>
+          );
+        })}
+      </div>
+    </section>
+
+    <section class="mt-14 rounded-lg border border-white/10 bg-[#13151c] p-6">
+      <h2 class="text-base font-semibold text-white">Machine-readable endpoints (AI / LLM)</h2>
+      <p class="mt-1.5 text-sm text-zinc-400">
+        Every page is also published as raw Markdown by appending <code class="font-mono text-xs text-zinc-200">.md</code> to its URL.
+      </p>
+      <div class="mt-4 grid grid-cols-1 gap-2 font-mono text-xs sm:grid-cols-3">
+        <a href="/llms.txt" class="rounded border border-white/10 bg-[#0c0d11] px-3 py-2 text-emerald-300 hover:border-emerald-400/50">
+          GET /llms.txt
+        </a>
+        <a href="/llms-full.txt" class="rounded border border-white/10 bg-[#0c0d11] px-3 py-2 text-emerald-300 hover:border-emerald-400/50">
+          GET /llms-full.txt
+        </a>
+        <a href="/idwick/0.8.0/overview.md" class="rounded border border-white/10 bg-[#0c0d11] px-3 py-2 text-amber-300 hover:border-amber-400/50">
+          GET /idwick/0.8.0/overview.md
+        </a>
+      </div>
+    </section>
+  </main>
+</BaseLayout>

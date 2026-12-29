@@ -1,0 +1,19 @@
+---
+import BaseLayout from '@/layouts/BaseLayout.astro';
+---
+
+<BaseLayout title="404 — NvcLab Docs" description="Documentation page not found.">
+  <main class="mx-auto flex min-h-dvh max-w-lg flex-col items-center justify-center px-4 text-center">
+    <p class="font-mono text-sm font-semibold text-amber-400">404</p>
+    <h1 class="mt-2 text-2xl font-semibold text-white">Documentation page not found</h1>
+    <p class="mt-2 text-sm text-zinc-400">
+      Check the project slug and version path (for example <code class="font-mono text-zinc-200">/idwick/0.8.0/overview</code>).
+    </p>
+    <a
+      href="/"
+      class="mt-6 inline-flex h-9 items-center rounded-md bg-amber-400 px-4 text-xs font-semibold text-zinc-950 hover:bg-amber-300"
+    >
+      Return to docs index
+    </a>
+  </main>
+</BaseLayout>

@@ -1,0 +1,25 @@
+{
+  "name": "nvclab-docs",
+  "private": true,
+  "version": "1.0.0",
+  "type": "module",
+  "scripts": {
+    "dev": "astro dev",
+    "typecheck": "astro check",
+    "validate": "node scripts/validate-docs.mjs",
+    "check": "npm run typecheck && npm run validate",
+    "build": "astro build && npx pagefind --site dist",
+    "preview": "astro preview"
+  },
+  "dependencies": {
+    "@fontsource-variable/geist": "^5.3.1",
+    "@tailwindcss/vite": "^4.1.4",
+    "astro": "^5.7.13",
+    "tailwindcss": "^4.1.4"
+  },
+  "devDependencies": {
+    "@astrojs/check": "^0.9.4",
+    "pagefind": "^1.3.0",
+    "typescript": "~5.8.3"
+  }
+}
