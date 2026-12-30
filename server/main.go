@@ -2,6 +2,7 @@ package main
 
 import (
 	"context"
+	"encoding/json"
 	"errors"
 	"flag"
 	"io/fs"
@@ -11,10 +12,30 @@ import (
 	"os/signal"
 	"path"
 	"path/filepath"
+	"slices"
 	"strings"
 	"syscall"
 	"time"
 )
+
+type projectVersionMeta struct {
+	LatestVersion string   `json:"latestVersion"`
+	DefaultSlug   string   `json:"defaultSlug"`
+	Versions      []string `json:"versions"`
+}
+
+func loadLatestVersions(absRoot string) map[string]projectVersionMeta {
+	data, err := os.ReadFile(filepath.Join(absRoot, "latest-versions.json"))
+	if err != nil {
+		return nil
+	}
+	var out map[string]projectVersionMeta
+	if err := json.Unmarshal(data, &out); err != nil {
+		log.Printf("warn: failed to parse latest-versions.json: %v", err)
+		return nil
+	}
+	return out
+}
 
 func main() {
 	healthcheck := flag.Bool("healthcheck", false, "run HTTP healthcheck against local server and exit")
@@ -41,6 +62,7 @@ func main() {
 	}
 	staticFS := os.DirFS(absRoot)
 	fileServer := http.FileServer(http.FS(staticFS))
+	latestVersions := loadLatestVersions(absRoot)
 
 	mux := http.NewServeMux()
 	mux.HandleFunc("/health", func(w http.ResponseWriter, r *http.Request) {
@@ -63,6 +85,24 @@ func main() {
 			w.Header().Set("Cache-Control", "no-cache")
 			http.ServeFile(w, r, filepath.Join(absRoot, "index.html"))
 			return
+		}
+
+		// Automatic latest-version redirect for /<project> and /<project>/<slug>
+		if len(latestVersions) > 0 {
+			parts := strings.Split(cleanPath, "/")
+			if meta, ok := latestVersions[parts[0]]; ok {
+				if len(parts) == 1 {
+					target := "/" + parts[0] + "/" + meta.LatestVersion + "/" + meta.DefaultSlug
+					http.Redirect(w, r, target, http.StatusFound)
+					return
+				}
+				if !slices.Contains(meta.Versions, parts[1]) {
+					rest := strings.Join(parts[1:], "/")
+					target := "/" + parts[0] + "/" + meta.LatestVersion + "/" + rest
+					http.Redirect(w, r, target, http.StatusFound)
+					return
+				}
+			}
 		}
 
 		if info, err := fs.Stat(staticFS, cleanPath); err == nil && !info.IsDir() {
