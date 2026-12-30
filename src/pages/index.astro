@@ -45,10 +45,22 @@ const POPULAR_GUIDES = [
     tag: 'Auth',
   },
   {
-    title: 'Zero-Downtime KEK & GitOps CLI',
-    desc: 'Online AES-256-GCM key rotation and deterministic config export/import.',
-    href: '/idwick/operations',
-    tag: 'Ops',
+    title: 'Env & YAML Config Reference',
+    desc: 'Every environment variable, YAML key, default value, and precedence rule.',
+    href: '/idwick/env-reference',
+    tag: 'Reference',
+  },
+  {
+    title: 'CLI & Zero-Downtime KEK Ops',
+    desc: 'Full idwick CLI flags, rotate-kek, doctor diagnostics, and GitOps import/export.',
+    href: '/idwick/cli-reference',
+    tag: 'CLI',
+  },
+  {
+    title: 'Troubleshooting & Error Codes',
+    desc: 'Exact fixes for redirect_uri, PKCE, TRUSTED_PROXIES, SQLite, SMTP, and WebAuthn.',
+    href: '/idwick/troubleshooting',
+    tag: 'Debug',
   },
 ];
 ---
@@ -202,17 +214,17 @@ const POPULAR_GUIDES = [
                 <p class="text-sm leading-relaxed text-zinc-400">{project.tagline}</p>
 
                 <div class="grid grid-cols-2 gap-2 font-mono text-xs">
-                  <a href={`${base}/quickstart`} class="rounded border border-white/10 bg-[#0c0d11] px-3 py-2 text-zinc-200 hover:border-amber-400/50">
+                  <a href={`/${project.id}/quickstart`} class="rounded border border-white/10 bg-[#0c0d11] px-3 py-2 text-zinc-200 hover:border-amber-400/50">
                     Quickstart →
                   </a>
-                  <a href={`${base}/self-hosting`} class="rounded border border-white/10 bg-[#0c0d11] px-3 py-2 text-zinc-200 hover:border-amber-400/50">
-                    Self-Hosting →
+                  <a href={`/${project.id}/env-reference`} class="rounded border border-white/10 bg-[#0c0d11] px-3 py-2 text-zinc-200 hover:border-amber-400/50">
+                    Env & YAML →
                   </a>
-                  <a href={`${base}/sdks`} class="rounded border border-white/10 bg-[#0c0d11] px-3 py-2 text-zinc-200 hover:border-amber-400/50">
-                    SDKs & OIDC →
+                  <a href={`/${project.id}/cli-reference`} class="rounded border border-white/10 bg-[#0c0d11] px-3 py-2 text-zinc-200 hover:border-amber-400/50">
+                    CLI Reference →
                   </a>
-                  <a href={`${base}/api-and-oidc`} class="rounded border border-white/10 bg-[#0c0d11] px-3 py-2 text-zinc-200 hover:border-amber-400/50">
-                    API Reference →
+                  <a href={`/${project.id}/troubleshooting`} class="rounded border border-white/10 bg-[#0c0d11] px-3 py-2 text-zinc-200 hover:border-amber-400/50">
+                    Troubleshooting →
                   </a>
                 </div>
               </div>

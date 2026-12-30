@@ -1,7 +1,7 @@
 ---
 title: "Configuration & ForwardAuth"
 description: "Declarative YAML configuration, environment overrides, and reverse-proxy ForwardAuth."
-section: "Self-Hosting & Deployment"
+section: "Self-Hosting & Configuration"
 order: 40
 ---
 

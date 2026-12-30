@@ -1,7 +1,7 @@
 ---
 title: "Self-Hosting & Production"
 description: "Hardened production deployment with isolated Docker networks, TRUSTED_PROXIES, GHCR attestations, Prometheus, and offline GeoIP."
-section: "Self-Hosting & Deployment"
+section: "Self-Hosting & Configuration"
 order: 30
 ---
 

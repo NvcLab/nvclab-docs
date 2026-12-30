@@ -1,7 +1,7 @@
 ---
 title: "Architecture"
 description: "Hexagonal 6-crate Rust workspace layout, transaction boundaries, and storage adapters."
-section: "Reference & Operations"
+section: "API, CLI & Reference"
 order: 100
 ---
 

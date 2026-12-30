@@ -1,7 +1,7 @@
 ---
 title: "API & OIDC Reference"
 description: "Standard OIDC 1.0 / OAuth 2.1 endpoints, Headless OpenAPI 3.1 REST API, RFC 9457 errors, and real-time SSE session kickout."
-section: "Reference & Operations"
+section: "API, CLI & Reference"
 order: 90
 ---
 

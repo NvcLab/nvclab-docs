@@ -1,7 +1,7 @@
 ---
 title: "Operations & KEK Rotation"
 description: "Zero-downtime KEK rotation, JWKS signing key rotation, and health diagnostics."
-section: "Reference & Operations"
+section: "Operations, Security & Troubleshooting"
 order: 110
 ---
 
