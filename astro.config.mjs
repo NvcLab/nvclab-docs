@@ -95,6 +95,9 @@ export default defineConfig({
         { icon: 'external', label: 'nvclab.com', href: 'https://nvclab.com' },
       ],
       customCss: ['./src/styles/custom.css'],
+      components: {
+        Sidebar: './src/components/Sidebar.astro',
+      },
       plugins: [
         starlightSidebarTopics([
           {
