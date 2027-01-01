@@ -18,11 +18,11 @@ export const PROJECTS: ProjectDocConfig[] = [
     tagline: 'Self-hosted OIDC 1.0 & OAuth 2.1 Identity Provider in Rust (~18 MB RAM).',
     siteUrl: 'https://idwick.nvclab.com',
     repoUrl: 'https://github.com/NvcLab/idwick',
-    latestVersion: '0.9.0',
-    versions: ['0.9.0', '0.8.0'],
+    latestVersion: '1.0.0',
+    versions: ['1.0.0', '0.9.0', '0.8.0'],
     defaultSlug: 'overview',
     accent: 'amber',
-    status: 'pre1',
+    status: 'live',
   },
 ];
 
