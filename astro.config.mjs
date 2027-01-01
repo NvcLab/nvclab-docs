@@ -138,6 +138,10 @@ export default defineConfig({
               agents: {
                 chatgpt: true,
                 claude: true,
+                gemini: {
+                  label: 'Open in Gemini',
+                  url: 'https://gemini.google.com/app?q={prompt}',
+                },
                 v0: false,
                 scira: false,
               },
