@@ -10,7 +10,7 @@ import starlightImageZoom from 'starlight-image-zoom';
 import starlightLlmsTxt from 'starlight-llms-txt';
 import starlightScrollToTop from 'starlight-scroll-to-top';
 import starlightSidebarTopics from 'starlight-sidebar-topics';
-import starlightThemeRapide from 'starlight-theme-rapide';
+import starlightThemeBlack from 'starlight-theme-black';
 
 function buildVersionSidebar(projectId, version) {
   const dir = path.resolve('src/content/docs', projectId, version);
@@ -96,7 +96,6 @@ export default defineConfig({
       ],
       customCss: ['./src/styles/custom.css'],
       plugins: [
-        starlightThemeRapide(),
         starlightSidebarTopics([
           {
             label: 'idwick v1.1.0',
@@ -127,6 +126,17 @@ export default defineConfig({
             items: buildVersionSidebar('idwick', '0.8.0'),
           },
         ]),
+        starlightThemeBlack({
+          navLinks: [
+            { label: 'idwick v1.1.0', link: '/idwick/1.1.0/overview', badge: { text: 'Latest', variant: 'tip' } },
+            { label: 'Quickstart', link: '/idwick/1.1.0/quickstart' },
+            { label: 'llms.txt', link: '/llms.txt' },
+            { label: 'nvclab.com', link: 'https://nvclab.com', attrs: { target: '_blank', rel: 'noreferrer' } },
+          ],
+          docs: {
+            showMarkdownActions: true,
+          },
+        }),
         starlightLlmsTxt({
           projectName: 'NvcLab Docs',
           description: 'Versioned technical documentation for NvcLab projects (https://docs.nvclab.com).',

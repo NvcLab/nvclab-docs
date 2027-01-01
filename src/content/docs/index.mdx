@@ -4,16 +4,13 @@ description: Versioned, multi-project technical documentation for NvcLab softwar
 template: splash
 hero:
   title: Documentation for NvcLab software
-  tagline: Versioned, docs-as-code guides for self-hosting, OIDC integration, SDKs, and operations. Machine-readable by default for coding agents.
-  image:
-    file: ../../../public/brand/nvclab.svg
-    alt: NvcLab Logo
+  tagline: Versioned, docs-as-code guides for self-hosting, OIDC 1.0 & OAuth 2.1, SDKs, and production operations. Machine-readable by default for coding agents.
   actions:
     - text: idwick v1.1.0 Quickstart
       link: /idwick/1.1.0/quickstart
       icon: right-arrow
       variant: primary
-    - text: Browse idwick Docs
+    - text: Browse Documentation
       link: /idwick/1.1.0/overview
       icon: open-book
       variant: secondary
@@ -23,20 +20,86 @@ hero:
       variant: minimal
 ---
 
-import { CardGrid, LinkCard } from '@astrojs/starlight/components';
+import { Aside, Card, CardGrid, LinkCard, Steps, TabItem, Tabs } from '@astrojs/starlight/components';
 
-## Projects
+## Quickstart in 30 seconds
+
+<Tabs syncKey="quickstart-mode">
+  <TabItem label="Docker (SQLite)" icon="seti:docker">
+    ```bash title="Run single-container idwick (~18 MB RAM)"
+    docker run -d --name idwick \
+      -p 3000:3000 \
+      -v idwick_data:/data \
+      -e DATABASE_URL=sqlite:///data/idwick.db \
+      -e ISSUER_URL=https://id.example.com \
+      ghcr.io/nvclab/idwick:latest
+    ```
+  </TabItem>
+  <TabItem label="Native Binary" icon="linux">
+    ```bash title="Linux / macOS / Windows standalone binary"
+    curl -fsSL https://github.com/NvcLab/idwick/releases/latest/download/idwick-linux-amd64 -o idwick
+    chmod +x idwick
+    ./idwick serve --issuer https://id.example.com
+    ```
+  </TabItem>
+  <TabItem label="AI & Coding Agents" icon="document">
+    ```bash title="Fetch machine-readable documentation"
+    # Compact index for coding agents
+    curl -fsSL https://docs.nvclab.com/llms.txt
+
+    # Raw Markdown for any page
+    curl -fsSL https://docs.nvclab.com/idwick/1.1.0/quickstart.md
+    ```
+  </TabItem>
+</Tabs>
+
+## Built for Self-Hosting & Agents
+
+<CardGrid stagger>
+  <Card title="Single-Binary Rust IdP" icon="rocket">
+    Full OIDC 1.0, OAuth 2.1, PKCE, Passkeys (WebAuthn), TOTP, and ForwardAuth in ~18 MB RAM with embedded SQLite WAL or PostgreSQL.
+  </Card>
+  <Card title="Versioned Documentation" icon="open-book">
+    Every release line (`v1.1.0`, `v1.0.0 LTS`, `v0.9.0`, `v0.8.0`) has an isolated sidebar and immutable permalink under `/<project>/<version>/<slug>`.
+  </Card>
+  <Card title="Copy Markdown & Open in AI" icon="approve-check-circle">
+    Every page ships with one-click Markdown copy, direct ChatGPT / Claude / v0 links, raw `.md` endpoints, and `/llms.txt` + `/llms-full.txt`.
+  </Card>
+  <Card title="Production Hardened" icon="setting">
+    Zero-downtime KEK rotation, Prometheus `/metrics`, Caddy/Nginx/Traefik ForwardAuth, and one-click presets for Grafana, Immich, and Forgejo.
+  </Card>
+</CardGrid>
+
+## From Zero to Production OIDC
+
+<Steps>
+1. **Launch `idwick`** using [Single-Container SQLite Deploy](/idwick/1.1.0/quickstart) or the [Windows Quickstart](/idwick/1.1.0/windows-quickstart).
+2. **Connect your apps** with built-in [OIDC Presets](/idwick/1.1.0/presets) or protect internal dashboards via [ForwardAuth](/idwick/1.1.0/forward-auth).
+3. **Harden for production** with [Production Hardening](/idwick/1.1.0/production-hardening), [Passkeys & 2FA](/idwick/1.1.0/providers-and-mfa), and [CLI & KEK Ops](/idwick/1.1.0/cli-reference).
+</Steps>
+
+## Projects & Releases
 
 <CardGrid>
   <LinkCard
     title="idwick — v1.1.0 (Latest)"
-    description="Self-hosted OIDC 1.0 & OAuth 2.1 Identity Provider in Rust (~18 MB RAM). Includes SQLite/Postgres, Passkeys, ForwardAuth, and native binaries."
+    description="Current stable release with Headless API, native binaries, Passkeys, ForwardAuth, and updated benchmarks."
     href="/idwick/1.1.0/overview"
   />
   <LinkCard
-    title="AI & Coding Agents"
-    description="Read /llms.txt, /llms-full.txt, /llms-small.txt, or append .md to any documentation URL for raw Markdown."
-    href="/llms.txt"
+    title="idwick — v1.0.0 (1.0 LTS)"
+    description="Initial Stable GA documentation snapshot with 3-minor security backport policy."
+    href="/idwick/1.0.0/overview"
+  />
+  <LinkCard
+    title="idwick — v0.9.0 (Archive)"
+    description="Previous release documentation snapshot including PATs and MCP OAuth."
+    href="/idwick/0.9.0/overview"
+  />
+  <LinkCard
+    title="idwick — v0.8.0 (Archive)"
+    description="Archived documentation for the 0.8.0 release line."
+    href="/idwick/0.8.0/overview"
   />
 </CardGrid>
 
@@ -84,3 +147,7 @@ import { CardGrid, LinkCard } from '@astrojs/starlight/components';
     href="/idwick/1.1.0/troubleshooting"
   />
 </CardGrid>
+
+<Aside type="tip" title="Machine-readable for AI & Coding Agents">
+  Point Claude Code, Cursor, or Antigravity at [`/llms.txt`](/llms.txt), [`/llms-small.txt`](/llms-small.txt), or [`/llms-full.txt`](/llms-full.txt), or append `.md` to any documentation URL (for example [`/idwick/1.1.0/overview.md`](/idwick/1.1.0/overview.md)).
+</Aside>

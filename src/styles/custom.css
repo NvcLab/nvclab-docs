@@ -3,13 +3,7 @@
 @import '@astrojs/starlight-tailwind';
 @import 'tailwindcss/theme.css' layer(theme);
 @import 'tailwindcss/utilities.css' layer(utilities);
-@import '@fontsource-variable/geist';
 
 @view-transition {
   navigation: auto;
-}
-
-:root {
-  --sl-font: 'Geist Variable', system-ui, -apple-system, sans-serif;
-  --sl-font-mono: ui-monospace, 'SFMono-Regular', 'JetBrains Mono', Menlo, Monaco, Consolas, monospace;
 }
