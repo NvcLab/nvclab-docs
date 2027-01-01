@@ -7,6 +7,25 @@ order: 50
 
 `idwick` includes a native reverse-proxy ForwardAuth endpoint at `GET /api/v1/auth/forward`. When a request lacks a valid session cookie, `idwick` redirects the browser to `/login` (`mode=redirect`) or returns `401 Unauthorized` (`mode=api`).
 
+```mermaid
+sequenceDiagram
+  participant B as Browser
+  participant P as Reverse Proxy (Caddy / Nginx / Traefik)
+  participant I as idwick (/api/v1/auth/forward)
+  participant A as Internal App
+
+  B->>P: GET https://app.example.com/
+  P->>I: GET /api/v1/auth/forward?mode=redirect
+  alt Valid session cookie
+    I-->>P: 200 OK + X-Idwick-User-Id / Role
+    P->>A: Forward request with X-Idwick-* headers
+    A-->>B: 200 OK (Protected App)
+  else Unauthenticated
+    I-->>P: 302 Redirect to /login?next=...
+    P-->>B: 302 Redirect to idwick login
+  end
+```
+
 ## Injected upstream headers
 
 On an authenticated request (`200 OK`), `idwick` returns:

@@ -19,6 +19,19 @@ order: 100
 | `idwick-providers` | Adapter | Pluggable providers behind Cargo features: Google, GitHub, Discord, Apple, Custom OIDC, Telegram, WebAuthn Passkeys, SMTP/Magic Links, Argon2id passwords, 2FA. |
 | `idwick-server` | Edge (HTTP/CLI) | Axum routers, OpenAPI 3.1 (`utoipa`), RFC 9457 Problem Details, `TRUSTED_PROXIES` IP extraction, hybrid rate limiter, optional SPA, and `clap` CLI. |
 
+## Hexagonal flow
+
+```mermaid
+flowchart LR
+  Client["Browser / OIDC App / CLI"] --> Server["idwick-server (Axum + OpenAPI 3.1)"]
+  Server --> OIDC["idwick-oidc (OAuth 2.1 / PAR / JWKS)"]
+  Server --> Providers["idwick-providers (OAuth / WebAuthn / 2FA)"]
+  OIDC --> Core["idwick-core (Domain + Ports)"]
+  Providers --> Core
+  Core --> Crypto["idwick-crypto (EdDSA / AES-256-GCM / Argon2id)"]
+  Core --> Storage["idwick-storage (SQLite WAL / PostgreSQL + Valkey)"]
+```
+
 ## Key invariants
 
 1. **Explicit transactions:** Multi-table mutations (creating users/identities/audit logs, rotating refresh tokens) execute inside `Storage::begin()` transactions.

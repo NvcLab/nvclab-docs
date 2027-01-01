@@ -10,6 +10,7 @@ function walk(dir, acc = []) {
   for (const entry of readdirSync(dir, { withFileTypes: true })) {
     const full = path.join(dir, entry.name);
     if (entry.isDirectory()) {
+      if (entry.name === 'sdk-reference') continue;
       walk(full, acc);
     } else if (entry.name.endsWith('.md')) {
       acc.push(full);
