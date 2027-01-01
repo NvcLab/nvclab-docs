@@ -20,6 +20,8 @@ For an actionable pre-launch deployment checklist, see [Production Hardening](/i
 - **Audience-bound MCP & Guarded DCR:** Enforces RFC 8707 `resource` / `allowed_resources` audience binding, caps dynamically registered clients to public PKCE `S256`-only with strict redirect URIs, rate limits, and idle pruning, and blocks private/loopback/metadata IPs on MCP Gateway upstreams by default.
 - **Supply-chain & resilience verification:** Multi-arch distroless containers (`UID 10001`, `read_only: true`, `cap_drop: ALL`) ship with SLSA build provenance and SPDX SBOM attestations, and pass `v1.0.0` k6 stress suites (`38,589 req/s`, `0` HTTP 5xx, 100% rate-limit and 64 KiB body-limit check pass rate).
 
-## Reporting vulnerabilities
+## Security backport policy & reporting vulnerabilities
+
+Security fixes merged into `main` with the `security` label are **automatically backported to the latest 3 supported minor release lines (`release/X.Y`)**. Operators who want security patches without new feature rollouts can pin a minor container tag such as `ghcr.io/nvclab/idwick:v1.0`.
 
 Report security issues privately using GitHub Security Advisories as documented in [NvcLab/idwick SECURITY.md](https://github.com/NvcLab/idwick/blob/main/SECURITY.md).
