@@ -1,5 +1,7 @@
 ---
 title: "Personal Access Tokens (PATs)"
+sidebar:
+  label: "Personal Access Tokens"
 description: "Scoped user Personal Access Tokens (idw_pat_...) with SHA-256 storage, Step-Up creation, introspection, and revocation."
 section: "Authentication & Integrations"
 order: 72

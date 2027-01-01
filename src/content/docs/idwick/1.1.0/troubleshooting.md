@@ -1,5 +1,7 @@
 ---
 title: "Troubleshooting & Error Codes"
+sidebar:
+  label: "Troubleshooting"
 description: "Diagnose common OIDC, reverse-proxy, PKCE, SQLite, KEK, SMTP, and WebAuthn errors in idwick."
 section: "Operations, Security & Troubleshooting"
 order: 130

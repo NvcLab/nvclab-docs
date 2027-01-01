@@ -85,3 +85,18 @@ starlight-sidebar-topics-dropdown.starlight-sidebar-topics-dropdown-dropdown {
   font-family: var(--font-geist-mono, ui-monospace, monospace);
   margin-inline-end: auto !important;
 }
+
+/* Fix starlight-theme-black fixed 30px height on wrapped sidebar links */
+.sidebar-content a.entry-link {
+  height: auto !important;
+  min-height: 30px;
+  width: 100% !important;
+  line-height: 1.35;
+  padding-block: 0.35rem;
+}
+
+.sidebar-content .entry-title {
+  height: auto !important;
+  min-height: 30px;
+  padding-block: 0.35rem;
+}

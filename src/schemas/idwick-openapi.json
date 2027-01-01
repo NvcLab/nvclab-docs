@@ -18,7 +18,7 @@
         "tags": [
           "Admin"
         ],
-        "summary": "Lists durable audit logs with pagination and filtering (admin only).",
+        "summary": "List Audit Logs",
         "operationId": "list_audit_logs",
         "parameters": [
           {
@@ -127,7 +127,8 @@
           {
             "cookie_auth": []
           }
-        ]
+        ],
+        "description": "Lists durable audit logs with pagination and filtering (admin only)."
       }
     },
     "/api/v1/admin/clients": {
@@ -135,7 +136,7 @@
         "tags": [
           "Admin"
         ],
-        "summary": "Lists all registered OAuth2/OIDC clients (admin only).",
+        "summary": "List Clients",
         "operationId": "list_clients",
         "responses": {
           "200": {
@@ -173,13 +174,14 @@
           {
             "cookie_auth": []
           }
-        ]
+        ],
+        "description": "Lists all registered OAuth2/OIDC clients (admin only)."
       },
       "post": {
         "tags": [
           "Admin"
         ],
-        "summary": "Creates a new OAuth2/OIDC client (admin only; returns confidential secret ONCE).",
+        "summary": "Create Client",
         "operationId": "create_client",
         "requestBody": {
           "content": {
@@ -248,7 +250,8 @@
             "cookie_auth": [],
             "csrf_token": []
           }
-        ]
+        ],
+        "description": "Creates a new OAuth2/OIDC client (admin only; returns confidential secret ONCE)."
       }
     },
     "/api/v1/admin/clients/presets": {
@@ -256,7 +259,7 @@
         "tags": [
           "Admin"
         ],
-        "summary": "Lists all canonical self-hosted OIDC and ForwardAuth application presets (admin only).",
+        "summary": "List Client Presets",
         "operationId": "list_client_presets",
         "responses": {
           "200": {
@@ -294,7 +297,8 @@
           {
             "cookie_auth": []
           }
-        ]
+        ],
+        "description": "Lists all canonical self-hosted OIDC and ForwardAuth application presets (admin only)."
       }
     },
     "/api/v1/admin/clients/presets/{preset_id}/render": {
@@ -302,7 +306,7 @@
         "tags": [
           "Admin"
         ],
-        "summary": "Validates an application URL and renders concrete redirect URIs and injection-safe\nsetup snippets for a specific preset (admin only, CSRF-protected).",
+        "summary": "Render Client Preset",
         "operationId": "render_client_preset",
         "parameters": [
           {
@@ -382,7 +386,8 @@
             "cookie_auth": [],
             "csrf_token": []
           }
-        ]
+        ],
+        "description": "Validates an application URL and renders concrete redirect URIs and injection-safe setup snippets for a specific preset (admin only, CSRF-protected)."
       }
     },
     "/api/v1/admin/clients/{client_id}": {
@@ -390,7 +395,7 @@
         "tags": [
           "Admin"
         ],
-        "summary": "Fetches a single OAuth2/OIDC client by `client_id` (admin only).",
+        "summary": "Get Client",
         "operationId": "get_client",
         "parameters": [
           {
@@ -469,13 +474,14 @@
           {
             "cookie_auth": []
           }
-        ]
+        ],
+        "description": "Fetches a single OAuth2/OIDC client by `client_id` (admin only)."
       },
       "delete": {
         "tags": [
           "Admin"
         ],
-        "summary": "Deletes an OAuth2/OIDC client by `client_id` (admin only).",
+        "summary": "Delete Client",
         "operationId": "delete_client",
         "parameters": [
           {
@@ -555,13 +561,14 @@
             "cookie_auth": [],
             "csrf_token": []
           }
-        ]
+        ],
+        "description": "Deletes an OAuth2/OIDC client by `client_id` (admin only)."
       },
       "patch": {
         "tags": [
           "Admin"
         ],
-        "summary": "Updates an existing OAuth2/OIDC client's metadata (admin only).",
+        "summary": "Update Client",
         "operationId": "update_client",
         "parameters": [
           {
@@ -641,7 +648,8 @@
             "cookie_auth": [],
             "csrf_token": []
           }
-        ]
+        ],
+        "description": "Updates an existing OAuth2/OIDC client's metadata (admin only)."
       }
     },
     "/api/v1/admin/clients/{client_id}/roles": {
@@ -649,7 +657,7 @@
         "tags": [
           "Admin"
         ],
-        "summary": "Lists all per-client role assignments for an OAuth client with user summaries (admin only).",
+        "summary": "List Client Roles",
         "operationId": "list_client_roles",
         "parameters": [
           {
@@ -718,7 +726,8 @@
           {
             "cookie_auth": []
           }
-        ]
+        ],
+        "description": "Lists all per-client role assignments for an OAuth client with user summaries (admin only)."
       }
     },
     "/api/v1/admin/clients/{client_id}/rotate-secret": {
@@ -726,7 +735,7 @@
         "tags": [
           "Admin"
         ],
-        "summary": "Rotates the client secret for a confidential OAuth2/OIDC client (returned ONCE).",
+        "summary": "Rotate Client Secret",
         "operationId": "rotate_client_secret",
         "parameters": [
           {
@@ -796,7 +805,8 @@
             "cookie_auth": [],
             "csrf_token": []
           }
-        ]
+        ],
+        "description": "Rotates the client secret for a confidential OAuth2/OIDC client (returned ONCE)."
       }
     },
     "/api/v1/admin/dcr/tokens": {
@@ -804,7 +814,7 @@
         "tags": [
           "Admin"
         ],
-        "summary": "Lists all RFC 7591 DCR Initial Access Tokens (admin only).",
+        "summary": "List DCR Tokens",
         "operationId": "list_dcr_tokens",
         "responses": {
           "200": {
@@ -842,13 +852,14 @@
           {
             "cookie_auth": []
           }
-        ]
+        ],
+        "description": "Lists all RFC 7591 DCR Initial Access Tokens (admin only)."
       },
       "post": {
         "tags": [
           "Admin"
         ],
-        "summary": "Creates a new RFC 7591 DCR Initial Access Token (plaintext returned once, admin only).",
+        "summary": "Create DCR Token",
         "operationId": "create_dcr_token",
         "requestBody": {
           "content": {
@@ -906,7 +917,8 @@
           {
             "cookie_auth": []
           }
-        ]
+        ],
+        "description": "Creates a new RFC 7591 DCR Initial Access Token (plaintext returned once, admin only)."
       }
     },
     "/api/v1/admin/dcr/tokens/{token_id}": {
@@ -914,7 +926,7 @@
         "tags": [
           "Admin"
         ],
-        "summary": "Revokes an RFC 7591 DCR Initial Access Token (admin only).",
+        "summary": "Revoke DCR Token",
         "operationId": "revoke_dcr_token",
         "parameters": [
           {
@@ -984,7 +996,8 @@
           {
             "cookie_auth": []
           }
-        ]
+        ],
+        "description": "Revokes an RFC 7591 DCR Initial Access Token (admin only)."
       }
     },
     "/api/v1/admin/email/smtp": {
@@ -992,7 +1005,7 @@
         "tags": [
           "Admin"
         ],
-        "summary": "Returns the effective SMTP email configuration (never exposes plaintext passwords).",
+        "summary": "Get Admin Email SMTP",
         "operationId": "get_admin_email_smtp",
         "responses": {
           "200": {
@@ -1030,13 +1043,14 @@
           {
             "cookie_auth": []
           }
-        ]
+        ],
+        "description": "Returns the effective SMTP email configuration (never exposes plaintext passwords)."
       },
       "put": {
         "tags": [
           "Admin"
         ],
-        "summary": "Creates or updates the database-backed SMTP configuration (encrypting any SMTP password\nwith the active KEK). Immediately takes precedence over env/YAML defaults without restart.",
+        "summary": "Upsert Admin Email SMTP",
         "operationId": "upsert_admin_email_smtp",
         "requestBody": {
           "content": {
@@ -1095,13 +1109,14 @@
             "cookie_auth": [],
             "csrf_token": []
           }
-        ]
+        ],
+        "description": "Creates or updates the database-backed SMTP configuration (encrypting any SMTP password with the active KEK). Immediately takes precedence over env/YAML defaults without restart."
       },
       "delete": {
         "tags": [
           "Admin"
         ],
-        "summary": "Removes the database-backed SMTP override so idwick falls back to env/YAML defaults.",
+        "summary": "Delete Admin Email SMTP",
         "operationId": "delete_admin_email_smtp",
         "responses": {
           "200": {
@@ -1140,7 +1155,8 @@
             "cookie_auth": [],
             "csrf_token": []
           }
-        ]
+        ],
+        "description": "Removes the database-backed SMTP override so idwick falls back to env/YAML defaults."
       }
     },
     "/api/v1/admin/email/smtp/test": {
@@ -1148,7 +1164,7 @@
         "tags": [
           "Admin"
         ],
-        "summary": "Sends a test email using the currently active email configuration to verify SMTP connectivity.",
+        "summary": "Test Admin Email SMTP",
         "operationId": "test_admin_email_smtp",
         "requestBody": {
           "content": {
@@ -1207,7 +1223,8 @@
             "cookie_auth": [],
             "csrf_token": []
           }
-        ]
+        ],
+        "description": "Sends a test email using the currently active email configuration to verify SMTP connectivity."
       }
     },
     "/api/v1/admin/impersonation/redeem-code": {
@@ -1215,7 +1232,7 @@
         "tags": [
           "Impersonation"
         ],
-        "summary": "Redeems a user-generated single-use support code (`impersonation.mode = \"user_code\"`) via atomic `GETDEL`.",
+        "summary": "Redeem Support Code",
         "operationId": "redeem_support_code",
         "requestBody": {
           "content": {
@@ -1284,7 +1301,8 @@
             "cookie_auth": [],
             "csrf_token": []
           }
-        ]
+        ],
+        "description": "Redeems a user-generated single-use support code (`impersonation.mode = \"user_code\"`) via atomic `GETDEL`."
       }
     },
     "/api/v1/admin/impersonation/requests": {
@@ -1292,7 +1310,7 @@
         "tags": [
           "Impersonation"
         ],
-        "summary": "Creates a 5-minute on-site impersonation consent request (`impersonation.mode = \"admin_request\"`).",
+        "summary": "Create Impersonation Request",
         "operationId": "create_impersonation_request",
         "requestBody": {
           "content": {
@@ -1371,7 +1389,8 @@
             "cookie_auth": [],
             "csrf_token": []
           }
-        ]
+        ],
+        "description": "Creates a 5-minute on-site impersonation consent request (`impersonation.mode = \"admin_request\"`)."
       }
     },
     "/api/v1/admin/impersonation/requests/{request_id}": {
@@ -1379,7 +1398,7 @@
         "tags": [
           "Impersonation"
         ],
-        "summary": "Polls the status of an impersonation consent request created by the current admin.",
+        "summary": "Get Impersonation Request Status",
         "operationId": "get_impersonation_request_status",
         "parameters": [
           {
@@ -1428,7 +1447,8 @@
           {
             "cookie_auth": []
           }
-        ]
+        ],
+        "description": "Polls the status of an impersonation consent request created by the current admin."
       }
     },
     "/api/v1/admin/impersonation/requests/{request_id}/start": {
@@ -1436,7 +1456,7 @@
         "tags": [
           "Impersonation"
         ],
-        "summary": "Atomically consumes an approved consent grant (`GETDEL`) and starts the impersonation session.",
+        "summary": "Start Approved Impersonation",
         "operationId": "start_approved_impersonation",
         "parameters": [
           {
@@ -1496,7 +1516,8 @@
             "cookie_auth": [],
             "csrf_token": []
           }
-        ]
+        ],
+        "description": "Atomically consumes an approved consent grant (`GETDEL`) and starts the impersonation session."
       }
     },
     "/api/v1/admin/impersonation/start": {
@@ -1504,7 +1525,7 @@
         "tags": [
           "Impersonation"
         ],
-        "summary": "Directly starts an audited impersonation session without pre-consent (`impersonation.mode = \"admin_only\"`).",
+        "summary": "Start Direct Impersonation",
         "operationId": "start_direct_impersonation",
         "requestBody": {
           "content": {
@@ -1573,7 +1594,8 @@
             "cookie_auth": [],
             "csrf_token": []
           }
-        ]
+        ],
+        "description": "Directly starts an audited impersonation session without pre-consent (`impersonation.mode = \"admin_only\"`)."
       }
     },
     "/api/v1/admin/invites": {
@@ -1581,7 +1603,7 @@
         "tags": [
           "Admin"
         ],
-        "summary": "Lists registration invites with optional derived status filter (`active` | `used` | `expired` | `revoked`).",
+        "summary": "List Admin Invites",
         "operationId": "list_admin_invites",
         "parameters": [
           {
@@ -1659,13 +1681,14 @@
           {
             "cookie_auth": []
           }
-        ]
+        ],
+        "description": "Lists registration invites with optional derived status filter (`active` | `used` | `expired` | `revoked`)."
       },
       "post": {
         "tags": [
           "Admin"
         ],
-        "summary": "Creates a new single-use or bounded registration invite. Returns the raw code and invite URL\nexactly once; only its SHA-256 hash and short prefix are stored in the database.",
+        "summary": "Create Admin Invite",
         "operationId": "create_admin_invite",
         "requestBody": {
           "content": {
@@ -1724,7 +1747,8 @@
             "cookie_auth": [],
             "csrf_token": []
           }
-        ]
+        ],
+        "description": "Creates a new single-use or bounded registration invite. Returns the raw code and invite URL exactly once; only its SHA-256 hash and short prefix are stored in the database."
       }
     },
     "/api/v1/admin/invites/{id}": {
@@ -1732,7 +1756,7 @@
         "tags": [
           "Admin"
         ],
-        "summary": "Revokes a registration invite so it can no longer be redeemed.",
+        "summary": "Revoke Admin Invite",
         "operationId": "revoke_admin_invite",
         "parameters": [
           {
@@ -1793,7 +1817,8 @@
             "cookie_auth": [],
             "csrf_token": []
           }
-        ]
+        ],
+        "description": "Revokes a registration invite so it can no longer be redeemed."
       }
     },
     "/api/v1/admin/outbox": {
@@ -1801,7 +1826,7 @@
         "tags": [
           "Admin"
         ],
-        "summary": "Lists transactional outbox events with status/topic filtering and aggregated status counts.",
+        "summary": "List Outbox Events",
         "operationId": "list_outbox_events",
         "parameters": [
           {
@@ -1887,7 +1912,8 @@
           {
             "cookie_auth": []
           }
-        ]
+        ],
+        "description": "Lists transactional outbox events with status/topic filtering and aggregated status counts."
       }
     },
     "/api/v1/admin/outbox/{id}/retry": {
@@ -1895,7 +1921,7 @@
         "tags": [
           "Admin"
         ],
-        "summary": "Resets a dead-letter or pending outbox event for immediate retry.",
+        "summary": "Retry Outbox Event",
         "operationId": "retry_outbox_event",
         "parameters": [
           {
@@ -1976,7 +2002,8 @@
             "cookie_auth": [],
             "csrf_token": []
           }
-        ]
+        ],
+        "description": "Resets a dead-letter or pending outbox event for immediate retry."
       }
     },
     "/api/v1/admin/settings/governance": {
@@ -1984,7 +2011,7 @@
         "tags": [
           "Admin"
         ],
-        "summary": "Returns the effective runtime governance settings (DB override if set, else YAML/env defaults).",
+        "summary": "Get Admin Governance Settings",
         "operationId": "get_admin_governance_settings",
         "responses": {
           "200": {
@@ -2022,13 +2049,14 @@
           {
             "cookie_auth": []
           }
-        ]
+        ],
+        "description": "Returns the effective runtime governance settings (DB override if set, else YAML/env defaults)."
       },
       "put": {
         "tags": [
           "Admin"
         ],
-        "summary": "Creates or updates the database-backed governance settings override. Takes effect immediately\nwithout server restart.",
+        "summary": "Upsert Admin Governance Settings",
         "operationId": "upsert_admin_governance_settings",
         "requestBody": {
           "content": {
@@ -2087,13 +2115,14 @@
             "cookie_auth": [],
             "csrf_token": []
           }
-        ]
+        ],
+        "description": "Creates or updates the database-backed governance settings override. Takes effect immediately without server restart."
       },
       "delete": {
         "tags": [
           "Admin"
         ],
-        "summary": "Deletes the database governance settings override so YAML/env defaults take effect immediately.",
+        "summary": "Delete Admin Governance Settings",
         "operationId": "delete_admin_governance_settings",
         "responses": {
           "200": {
@@ -2132,7 +2161,8 @@
             "cookie_auth": [],
             "csrf_token": []
           }
-        ]
+        ],
+        "description": "Deletes the database governance settings override so YAML/env defaults take effect immediately."
       }
     },
     "/api/v1/admin/telegram-bots": {
@@ -2140,7 +2170,7 @@
         "tags": [
           "Admin"
         ],
-        "summary": "Lists all registered Telegram bots (metadata only, never exposes tokens).",
+        "summary": "List Telegram Bots",
         "operationId": "list_telegram_bots",
         "responses": {
           "200": {
@@ -2188,13 +2218,14 @@
           {
             "cookie_auth": []
           }
-        ]
+        ],
+        "description": "Lists all registered Telegram bots (metadata only, never exposes tokens)."
       },
       "post": {
         "tags": [
           "Admin"
         ],
-        "summary": "Registers a new Telegram bot, encrypting its bot token at rest with the active KEK.",
+        "summary": "Create Telegram Bot",
         "operationId": "create_telegram_bot",
         "requestBody": {
           "content": {
@@ -2265,7 +2296,8 @@
           {
             "csrf_token": []
           }
-        ]
+        ],
+        "description": "Registers a new Telegram bot, encrypting its bot token at rest with the active KEK."
       }
     },
     "/api/v1/admin/telegram-bots/{bot_id}": {
@@ -2273,7 +2305,7 @@
         "tags": [
           "Admin"
         ],
-        "summary": "Retrieves metadata for a single registered Telegram bot.",
+        "summary": "Get Telegram Bot",
         "operationId": "get_telegram_bot",
         "parameters": [
           {
@@ -2342,13 +2374,14 @@
           {
             "cookie_auth": []
           }
-        ]
+        ],
+        "description": "Retrieves metadata for a single registered Telegram bot."
       },
       "delete": {
         "tags": [
           "Admin"
         ],
-        "summary": "Deletes a registered Telegram bot and records a transactional audit log entry.",
+        "summary": "Delete Telegram Bot",
         "operationId": "delete_telegram_bot",
         "parameters": [
           {
@@ -2420,13 +2453,14 @@
           {
             "csrf_token": []
           }
-        ]
+        ],
+        "description": "Deletes a registered Telegram bot and records a transactional audit log entry."
       },
       "patch": {
         "tags": [
           "Admin"
         ],
-        "summary": "Updates a registered Telegram bot's username, enabled state, or rotates its encrypted token.",
+        "summary": "Update Telegram Bot",
         "operationId": "update_telegram_bot",
         "parameters": [
           {
@@ -2508,7 +2542,8 @@
           {
             "csrf_token": []
           }
-        ]
+        ],
+        "description": "Updates a registered Telegram bot's username, enabled state, or rotates its encrypted token."
       }
     },
     "/api/v1/admin/users": {
@@ -2516,7 +2551,7 @@
         "tags": [
           "Admin"
         ],
-        "summary": "Lists users with pagination and optional search/role filtering (admin only).",
+        "summary": "List Users",
         "operationId": "list_users",
         "parameters": [
           {
@@ -2615,7 +2650,8 @@
           {
             "cookie_auth": []
           }
-        ]
+        ],
+        "description": "Lists users with pagination and optional search/role filtering (admin only)."
       }
     },
     "/api/v1/admin/users/{id}": {
@@ -2623,7 +2659,7 @@
         "tags": [
           "Admin"
         ],
-        "summary": "Fetches detailed user profile, linked identities, and sessions (admin only).",
+        "summary": "Get User Detail",
         "operationId": "get_user_detail",
         "parameters": [
           {
@@ -2683,7 +2719,8 @@
           {
             "cookie_auth": []
           }
-        ]
+        ],
+        "description": "Fetches detailed user profile, linked identities, and sessions (admin only)."
       }
     },
     "/api/v1/admin/users/{id}/deletion/cancel": {
@@ -2691,7 +2728,7 @@
         "tags": [
           "Admin"
         ],
-        "summary": "Cancels a pending deletion request for a target user and restores `active` status (admin only).",
+        "summary": "Admin Cancel User Deletion",
         "operationId": "admin_cancel_user_deletion",
         "parameters": [
           {
@@ -2762,7 +2799,8 @@
             "cookie_auth": [],
             "csrf_token": []
           }
-        ]
+        ],
+        "description": "Cancels a pending deletion request for a target user and restores `active` status (admin only)."
       }
     },
     "/api/v1/admin/users/{id}/deletion/execute": {
@@ -2770,8 +2808,8 @@
         "tags": [
           "Admin"
         ],
-        "summary": "Immediately executes cascading deletion for a target `pending_deletion` user (admin only).",
-        "description": "Enforces self-deletion and last-admin guards, revokes all sessions/tokens, triggers\nBack-Channel Logout + SSE kickout, enqueues the `user.deleted` webhook, and writes an\nanonymized `user.deleted` audit log.",
+        "summary": "Admin Execute User Deletion",
+        "description": "Immediately executes cascading deletion for a target `pending_deletion` user (admin only).\n\nEnforces self-deletion and last-admin guards, revokes all sessions/tokens, triggers\nBack-Channel Logout + SSE kickout, enqueues the `user.deleted` webhook, and writes an\nanonymized `user.deleted` audit log.",
         "operationId": "admin_execute_user_deletion",
         "parameters": [
           {
@@ -2850,7 +2888,7 @@
         "tags": [
           "Admin"
         ],
-        "summary": "Force-revokes all active SSO sessions for a user (admin only).",
+        "summary": "Revoke User Sessions",
         "operationId": "revoke_user_sessions",
         "parameters": [
           {
@@ -2911,7 +2949,8 @@
             "cookie_auth": [],
             "csrf_token": []
           }
-        ]
+        ],
+        "description": "Force-revokes all active SSO sessions for a user (admin only)."
       }
     },
     "/api/v1/admin/users/{id}/role": {
@@ -2919,7 +2958,7 @@
         "tags": [
           "Admin"
         ],
-        "summary": "Updates a user's RBAC role with last-admin and self-demotion protection (admin only).",
+        "summary": "Update User Role",
         "operationId": "update_user_role",
         "parameters": [
           {
@@ -3010,7 +3049,8 @@
             "cookie_auth": [],
             "csrf_token": []
           }
-        ]
+        ],
+        "description": "Updates a user's RBAC role with last-admin and self-demotion protection (admin only)."
       }
     },
     "/api/v1/admin/users/{id}/roles": {
@@ -3018,7 +3058,7 @@
         "tags": [
           "Admin"
         ],
-        "summary": "Lists all per-client RBAC role assignments for a user (admin only).",
+        "summary": "List User Roles",
         "operationId": "list_user_roles",
         "parameters": [
           {
@@ -3097,13 +3137,14 @@
           {
             "cookie_auth": []
           }
-        ]
+        ],
+        "description": "Lists all per-client RBAC role assignments for a user (admin only)."
       },
       "post": {
         "tags": [
           "Admin"
         ],
-        "summary": "Grants a per-client RBAC role to a user transactionally with an audit log entry (admin only).",
+        "summary": "Grant User Role",
         "operationId": "grant_user_role",
         "parameters": [
           {
@@ -3194,7 +3235,8 @@
             "cookie_auth": [],
             "csrf_token": []
           }
-        ]
+        ],
+        "description": "Grants a per-client RBAC role to a user transactionally with an audit log entry (admin only)."
       }
     },
     "/api/v1/admin/users/{id}/roles/{client_id}/{role}": {
@@ -3202,7 +3244,7 @@
         "tags": [
           "Admin"
         ],
-        "summary": "Revokes a per-client RBAC role from a user transactionally with an audit log entry (admin only).",
+        "summary": "Revoke User Role",
         "operationId": "revoke_user_role",
         "parameters": [
           {
@@ -3291,7 +3333,8 @@
             "cookie_auth": [],
             "csrf_token": []
           }
-        ]
+        ],
+        "description": "Revokes a per-client RBAC role from a user transactionally with an audit log entry (admin only)."
       }
     },
     "/api/v1/admin/users/{id}/suspend": {
@@ -3299,7 +3342,7 @@
         "tags": [
           "Admin"
         ],
-        "summary": "Suspends (temporarily or indefinitely) or permanently bans a user account, immediately\nrevoking all SSO sessions, refresh tokens, and OIDC client sessions inside one transaction\nand enqueueing Back-Channel Logout + webhook outbox events (admin only).",
+        "summary": "Suspend User",
         "operationId": "suspend_user",
         "parameters": [
           {
@@ -3390,7 +3433,8 @@
             "cookie_auth": [],
             "csrf_token": []
           }
-        ]
+        ],
+        "description": "Suspends (temporarily or indefinitely) or permanently bans a user account, immediately revoking all SSO sessions, refresh tokens, and OIDC client sessions inside one transaction and enqueueing Back-Channel Logout + webhook outbox events (admin only)."
       }
     },
     "/api/v1/admin/users/{id}/tokens": {
@@ -3398,7 +3442,7 @@
         "tags": [
           "Admin"
         ],
-        "summary": "Lists all Personal Access Tokens for a specific user (Admin RBAC).",
+        "summary": "Admin List User Tokens",
         "operationId": "admin_list_user_tokens",
         "parameters": [
           {
@@ -3468,7 +3512,8 @@
           {
             "cookie_auth": []
           }
-        ]
+        ],
+        "description": "Lists all Personal Access Tokens for a specific user (Admin RBAC)."
       }
     },
     "/api/v1/admin/users/{id}/tokens/{token_id}": {
@@ -3476,7 +3521,7 @@
         "tags": [
           "Admin"
         ],
-        "summary": "Revokes a specific Personal Access Token belonging to a target user (Admin RBAC).",
+        "summary": "Admin Revoke User Token",
         "operationId": "admin_revoke_user_token",
         "parameters": [
           {
@@ -3557,7 +3602,8 @@
             "cookie_auth": [],
             "csrf_token": []
           }
-        ]
+        ],
+        "description": "Revokes a specific Personal Access Token belonging to a target user (Admin RBAC)."
       }
     },
     "/api/v1/admin/users/{id}/unsuspend": {
@@ -3565,7 +3611,7 @@
         "tags": [
           "Admin"
         ],
-        "summary": "Restores a suspended or banned user account back to `active`, clearing all moderation fields\nand emitting `user.unsuspended` audit and webhook events (admin only).",
+        "summary": "Unsuspend User",
         "operationId": "unsuspend_user",
         "parameters": [
           {
@@ -3636,7 +3682,8 @@
             "cookie_auth": [],
             "csrf_token": []
           }
-        ]
+        ],
+        "description": "Restores a suspended or banned user account back to `active`, clearing all moderation fields and emitting `user.unsuspended` audit and webhook events (admin only)."
       }
     },
     "/api/v1/admin/webhooks": {
@@ -3644,7 +3691,7 @@
         "tags": [
           "Admin"
         ],
-        "summary": "Lists all configured webhook endpoints (metadata only, never exposes signing secrets).",
+        "summary": "List Webhooks",
         "operationId": "list_webhooks",
         "responses": {
           "200": {
@@ -3682,13 +3729,14 @@
           {
             "cookie_auth": []
           }
-        ]
+        ],
+        "description": "Lists all configured webhook endpoints (metadata only, never exposes signing secrets)."
       },
       "post": {
         "tags": [
           "Admin"
         ],
-        "summary": "Registers a new HMAC-SHA256 webhook endpoint, encrypting its signing secret at rest with the\nactive KEK and returning the plaintext secret once.",
+        "summary": "Create Webhook",
         "operationId": "create_webhook",
         "requestBody": {
           "content": {
@@ -3747,7 +3795,8 @@
             "cookie_auth": [],
             "csrf_token": []
           }
-        ]
+        ],
+        "description": "Registers a new HMAC-SHA256 webhook endpoint, encrypting its signing secret at rest with the active KEK and returning the plaintext secret once."
       }
     },
     "/api/v1/admin/webhooks/{id}": {
@@ -3755,7 +3804,7 @@
         "tags": [
           "Admin"
         ],
-        "summary": "Retrieves metadata for a single webhook endpoint (never exposes signing secret).",
+        "summary": "Get Webhook",
         "operationId": "get_webhook",
         "parameters": [
           {
@@ -3825,7 +3874,8 @@
           {
             "cookie_auth": []
           }
-        ]
+        ],
+        "description": "Retrieves metadata for a single webhook endpoint (never exposes signing secret)."
       },
       "delete": {
         "tags": [
@@ -3908,7 +3958,7 @@
         "tags": [
           "Admin"
         ],
-        "summary": "Updates a webhook endpoint's URL, subscribed events, or enabled flag.",
+        "summary": "Update Webhook",
         "operationId": "update_webhook",
         "parameters": [
           {
@@ -3989,7 +4039,8 @@
             "cookie_auth": [],
             "csrf_token": []
           }
-        ]
+        ],
+        "description": "Updates a webhook endpoint's URL, subscribed events, or enabled flag."
       }
     },
     "/api/v1/admin/webhooks/{id}/rotate-secret": {
@@ -3997,7 +4048,7 @@
         "tags": [
           "Admin"
         ],
-        "summary": "Rotates a webhook endpoint's HMAC-SHA256 signing secret and returns the new secret once.",
+        "summary": "Rotate Webhook Secret",
         "operationId": "rotate_webhook_secret",
         "parameters": [
           {
@@ -4068,7 +4119,8 @@
             "cookie_auth": [],
             "csrf_token": []
           }
-        ]
+        ],
+        "description": "Rotates a webhook endpoint's HMAC-SHA256 signing secret and returns the new secret once."
       }
     },
     "/api/v1/admin/webhooks/{id}/test": {
@@ -4076,7 +4128,7 @@
         "tags": [
           "Admin"
         ],
-        "summary": "Enqueues a signed test delivery (`webhook.test`) for a registered webhook endpoint.",
+        "summary": "Test Webhook",
         "operationId": "test_webhook",
         "parameters": [
           {
@@ -4147,7 +4199,8 @@
             "cookie_auth": [],
             "csrf_token": []
           }
-        ]
+        ],
+        "description": "Enqueues a signed test delivery (`webhook.test`) for a registered webhook endpoint."
       }
     },
     "/api/v1/auth/anti-abuse/pow/challenge": {
@@ -4155,7 +4208,7 @@
         "tags": [
           "Auth"
         ],
-        "summary": "Issues a single-use SHA-256 Proof-of-Work challenge when `anti_abuse.provider = \"pow\"`.",
+        "summary": "Create PoW Challenge",
         "operationId": "create_pow_challenge",
         "responses": {
           "200": {
@@ -4188,7 +4241,8 @@
               }
             }
           }
-        }
+        },
+        "description": "Issues a single-use SHA-256 Proof-of-Work challenge when `anti_abuse.provider = \"pow\"`."
       }
     },
     "/api/v1/auth/email/magic-link/start": {
@@ -4196,7 +4250,7 @@
         "tags": [
           "Auth"
         ],
-        "summary": "Sends a single-use Magic Link email and returns a uniform `202 Accepted` response\nto prevent email address enumeration.",
+        "summary": "Email Magic Link Start",
         "operationId": "email_magic_link_start",
         "requestBody": {
           "content": {
@@ -4249,7 +4303,8 @@
               }
             }
           }
-        }
+        },
+        "description": "Sends a single-use Magic Link email and returns a uniform `202 Accepted` response to prevent email address enumeration."
       }
     },
     "/api/v1/auth/email/magic-link/verify": {
@@ -4257,7 +4312,7 @@
         "tags": [
           "Auth"
         ],
-        "summary": "Atomically consumes a Magic Link token via `GETDEL`, resolves/creates the `(\"email\", email)`\nidentity (without silent account merging), and issues an SSO session.",
+        "summary": "Email Magic Link Verify",
         "operationId": "email_magic_link_verify",
         "requestBody": {
           "content": {
@@ -4320,7 +4375,8 @@
               }
             }
           }
-        }
+        },
+        "description": "Atomically consumes a Magic Link token via `GETDEL`, resolves/creates the `(\"email\", email)` identity (without silent account merging), and issues an SSO session."
       }
     },
     "/api/v1/auth/email/otp/start": {
@@ -4328,7 +4384,7 @@
         "tags": [
           "Auth"
         ],
-        "summary": "Generates a 6-digit CSPRNG Email OTP, stores its hash in `CacheStore`, sends it via `EmailSender`,\nand returns a uniform `202 Accepted` response.",
+        "summary": "Email OTP Start",
         "operationId": "email_otp_start",
         "requestBody": {
           "content": {
@@ -4381,7 +4437,8 @@
               }
             }
           }
-        }
+        },
+        "description": "Generates a 6-digit CSPRNG Email OTP, stores its hash in `CacheStore`, sends it via `EmailSender`, and returns a uniform `202 Accepted` response."
       }
     },
     "/api/v1/auth/email/otp/verify": {
@@ -4389,7 +4446,7 @@
         "tags": [
           "Auth"
         ],
-        "summary": "Verifies a 6-digit Email OTP with an atomic bounded retry counter (default max 5 attempts)\nand atomic `GETDEL` single-use consumption, then issues an SSO session.",
+        "summary": "Email OTP Verify",
         "operationId": "email_otp_verify",
         "requestBody": {
           "content": {
@@ -4452,7 +4509,8 @@
               }
             }
           }
-        }
+        },
+        "description": "Verifies a 6-digit Email OTP with an atomic bounded retry counter (default max 5 attempts) and atomic `GETDEL` single-use consumption, then issues an SSO session."
       }
     },
     "/api/v1/auth/forward": {
@@ -4460,8 +4518,8 @@
         "tags": [
           "Auth"
         ],
-        "summary": "Reverse-proxy ForwardAuth endpoint for Caddy, Nginx, and Traefik.",
-        "description": "- Authenticated: returns `200 OK` with verified `X-Idwick-User-Id`, `X-Idwick-Username`,\n  `X-Idwick-Email`, and `X-Idwick-Role` headers.\n- Unauthenticated: returns `401 Unauthorized` by default, or `302 Found` to login when\n  `mode=redirect` and the target URL matches `proxy.forward_auth_allowed_origins`.",
+        "summary": "Forward Auth",
+        "description": "Reverse-proxy ForwardAuth endpoint for Caddy, Nginx, and Traefik.\n\n- Authenticated: returns `200 OK` with verified `X-Idwick-User-Id`, `X-Idwick-Username`,\n  `X-Idwick-Email`, and `X-Idwick-Role` headers.\n- Unauthenticated: returns `401 Unauthorized` by default, or `302 Found` to login when\n  `mode=redirect` and the target URL matches `proxy.forward_auth_allowed_origins`.",
         "operationId": "forward_auth",
         "parameters": [
           {
@@ -4533,7 +4591,7 @@
         "tags": [
           "Impersonation"
         ],
-        "summary": "Stops the active impersonation session, writes an `impersonation.ended` audit log, and restores\nthe acting admin's original session cookie when a valid backup cookie is present.",
+        "summary": "Stop Impersonation",
         "operationId": "stop_impersonation",
         "responses": {
           "200": {
@@ -4582,7 +4640,8 @@
             "cookie_auth": [],
             "csrf_token": []
           }
-        ]
+        ],
+        "description": "Stops the active impersonation session, writes an `impersonation.ended` audit log, and restores the acting admin's original session cookie when a valid backup cookie is present."
       }
     },
     "/api/v1/auth/invite/validate": {
@@ -4590,8 +4649,8 @@
         "tags": [
           "Auth"
         ],
-        "summary": "Validates a registration invite code without consuming it.",
-        "description": "Strictly per-IP rate-limited and intentionally returns only `{ valid, email_bound }` without\never leaking the bound email address or the reason an invite is invalid.",
+        "summary": "Validate Invite",
+        "description": "Validates a registration invite code without consuming it.\n\nStrictly per-IP rate-limited and intentionally returns only `{ valid, email_bound }` without\never leaking the bound email address or the reason an invite is invalid.",
         "operationId": "validate_invite",
         "requestBody": {
           "content": {
@@ -4642,7 +4701,7 @@
         "tags": [
           "Auth"
         ],
-        "summary": "Revokes the active SSO session and clears session and CSRF cookies.",
+        "summary": "Logout",
         "operationId": "logout",
         "responses": {
           "200": {
@@ -4691,7 +4750,8 @@
             "cookie_auth": [],
             "csrf_token": []
           }
-        ]
+        ],
+        "description": "Revokes the active SSO session and clears session and CSRF cookies."
       }
     },
     "/api/v1/auth/mfa/challenge/info": {
@@ -4699,7 +4759,7 @@
         "tags": [
           "MFA"
         ],
-        "summary": "Returns metadata (available second-factor methods and expiry) for a pending sign-in MFA challenge.",
+        "summary": "MFA Challenge Info",
         "operationId": "mfa_challenge_info",
         "requestBody": {
           "content": {
@@ -4752,7 +4812,8 @@
               }
             }
           }
-        }
+        },
+        "description": "Returns metadata (available second-factor methods and expiry) for a pending sign-in MFA challenge."
       }
     },
     "/api/v1/auth/mfa/email/send": {
@@ -4760,7 +4821,7 @@
         "tags": [
           "MFA"
         ],
-        "summary": "Sends a 6-digit Email 2FA code for an active `mfa_challenge` (rate-limited).",
+        "summary": "MFA Email Send",
         "operationId": "mfa_email_send",
         "requestBody": {
           "content": {
@@ -4813,7 +4874,8 @@
               }
             }
           }
-        }
+        },
+        "description": "Sends a 6-digit Email 2FA code for an active `mfa_challenge` (rate-limited)."
       }
     },
     "/api/v1/auth/mfa/verify": {
@@ -4821,7 +4883,7 @@
         "tags": [
           "MFA"
         ],
-        "summary": "Verifies a second-factor assertion (`totp`, `email_otp`, `webauthn`, or `backup_code`),\natomically consumes the `mfa_challenge` via `GETDEL`, creates a full SSO session with `amr`,\npreserves OIDC `return_to`, and emits audit logs.",
+        "summary": "MFA Verify",
         "operationId": "mfa_verify",
         "requestBody": {
           "content": {
@@ -4874,7 +4936,8 @@
               }
             }
           }
-        }
+        },
+        "description": "Verifies a second-factor assertion (`totp`, `email_otp`, `webauthn`, or `backup_code`), atomically consumes the `mfa_challenge` via `GETDEL`, creates a full SSO session with `amr`, preserves OIDC `return_to`, and emits audit logs."
       }
     },
     "/api/v1/auth/mfa/webauthn/start": {
@@ -4882,7 +4945,7 @@
         "tags": [
           "MFA"
         ],
-        "summary": "Starts a WebAuthn / Passkey second-factor assertion for an active `mfa_challenge`.",
+        "summary": "MFA Webauthn Start",
         "operationId": "mfa_webauthn_start",
         "requestBody": {
           "content": {
@@ -4945,7 +5008,8 @@
               }
             }
           }
-        }
+        },
+        "description": "Starts a WebAuthn / Passkey second-factor assertion for an active `mfa_challenge`."
       }
     },
     "/api/v1/auth/passkey/login/finish": {
@@ -4953,7 +5017,7 @@
         "tags": [
           "Auth"
         ],
-        "summary": "Finishes passwordless Passkey sign-in by atomically consuming the challenge (`GETDEL`),\nverifying the assertion via `webauthn-rs`, updating credential counter + `last_used_at`,\nissuing an `HttpOnly; SameSite=Lax` (`Secure` on HTTPS) SSO session + CSRF cookie, and\nrecording an audit log inside one `UnitOfWork`.",
+        "summary": "Login Passkey Finish",
         "operationId": "login_passkey_finish",
         "requestBody": {
           "content": {
@@ -5016,7 +5080,8 @@
               }
             }
           }
-        }
+        },
+        "description": "Finishes passwordless Passkey sign-in by atomically consuming the challenge (`GETDEL`), verifying the assertion via `webauthn-rs`, updating credential counter + `last_used_at`, issuing an `HttpOnly; SameSite=Lax` (`Secure` on HTTPS) SSO session + CSRF cookie, and recording an audit log inside one `UnitOfWork`."
       }
     },
     "/api/v1/auth/passkey/login/start": {
@@ -5024,7 +5089,7 @@
         "tags": [
           "Auth"
         ],
-        "summary": "Starts passwordless discoverable (or username-hinted) Passkey sign-in and stores a single-use\nchallenge in `CacheStore` with TTL.",
+        "summary": "Login Passkey Start",
         "operationId": "login_passkey_start",
         "requestBody": {
           "description": "Optional username hint and OIDC return_to path",
@@ -5084,7 +5149,8 @@
               }
             }
           }
-        }
+        },
+        "description": "Starts passwordless discoverable (or username-hinted) Passkey sign-in and stores a single-use challenge in `CacheStore` with TTL."
       }
     },
     "/api/v1/auth/password/login": {
@@ -5092,7 +5158,7 @@
         "tags": [
           "Auth"
         ],
-        "summary": "Authenticates an existing Email + Password user with constant-work dummy Argon2id verification\nfor unknown emails and per-IP + per-account exponential backoff.",
+        "summary": "Password Login",
         "operationId": "password_login",
         "requestBody": {
           "content": {
@@ -5165,7 +5231,8 @@
               }
             }
           }
-        }
+        },
+        "description": "Authenticates an existing Email + Password user with constant-work dummy Argon2id verification for unknown emails and per-IP + per-account exponential backoff."
       }
     },
     "/api/v1/auth/password/register": {
@@ -5173,7 +5240,7 @@
         "tags": [
           "Auth"
         ],
-        "summary": "Registers a new Email + Password account using OWASP Argon2id hashing, optional HIBP\nk-Anonymity breach check, anti-abuse verification, and optional disposable-email blocking.",
+        "summary": "Password Register",
         "operationId": "password_register",
         "requestBody": {
           "content": {
@@ -5246,7 +5313,8 @@
               }
             }
           }
-        }
+        },
+        "description": "Registers a new Email + Password account using OWASP Argon2id hashing, optional HIBP k-Anonymity breach check, anti-abuse verification, and optional disposable-email blocking."
       }
     },
     "/api/v1/auth/password/reset/finish": {
@@ -5254,7 +5322,7 @@
         "tags": [
           "Auth"
         ],
-        "summary": "Completes a password reset by atomically consuming the single-use `GETDEL` token, updating the\nArgon2id hash, and revoking ALL active sessions and refresh-token families in one transaction.",
+        "summary": "Password Reset Finish",
         "operationId": "password_reset_finish",
         "requestBody": {
           "content": {
@@ -5307,7 +5375,8 @@
               }
             }
           }
-        }
+        },
+        "description": "Completes a password reset by atomically consuming the single-use `GETDEL` token, updating the Argon2id hash, and revoking ALL active sessions and refresh-token families in one transaction."
       }
     },
     "/api/v1/auth/password/reset/start": {
@@ -5315,7 +5384,7 @@
         "tags": [
           "Auth"
         ],
-        "summary": "Initiates a password reset flow (always returns uniform `202 Accepted` to prevent enumeration).",
+        "summary": "Password Reset Start",
         "operationId": "password_reset_start",
         "requestBody": {
           "content": {
@@ -5368,7 +5437,8 @@
               }
             }
           }
-        }
+        },
+        "description": "Initiates a password reset flow (always returns uniform `202 Accepted` to prevent enumeration)."
       }
     },
     "/api/v1/auth/providers": {
@@ -5376,7 +5446,7 @@
         "tags": [
           "Auth"
         ],
-        "summary": "Lists all enabled identity providers configured on this idwick instance.",
+        "summary": "List Providers",
         "operationId": "list_providers",
         "responses": {
           "200": {
@@ -5402,7 +5472,8 @@
               }
             }
           }
-        }
+        },
+        "description": "Lists all enabled identity providers configured on this idwick instance."
       }
     },
     "/api/v1/auth/session/events": {
@@ -5410,7 +5481,7 @@
         "tags": [
           "Auth"
         ],
-        "summary": "Streams real-time session invalidation events (`text/event-stream`) for the authenticated\nbrowser session so idle SPA tabs are kicked out within <1 second of revocation or moderation.",
+        "summary": "Stream Session Events",
         "operationId": "stream_session_events",
         "responses": {
           "200": {
@@ -5458,7 +5529,8 @@
           {
             "cookie_auth": []
           }
-        ]
+        ],
+        "description": "Streams real-time session invalidation events (`text/event-stream`) for the authenticated browser session so idle SPA tabs are kicked out within <1 second of revocation or moderation."
       }
     },
     "/api/v1/auth/sessions/revoke-by-token": {
@@ -5466,7 +5538,7 @@
         "tags": [
           "Sessions"
         ],
-        "summary": "Atomically consumes a single-use login alert revoke token (`GETDEL`) and revokes the target\nsession (or all active sessions and refresh tokens for the account when\n`revoke_all_other_sessions` is `true`), triggering instant SSE kickout and Back-Channel Logout.",
+        "summary": "Revoke Session By Token",
         "operationId": "revoke_session_by_token",
         "requestBody": {
           "content": {
@@ -5519,7 +5591,8 @@
               }
             }
           }
-        }
+        },
+        "description": "Atomically consumes a single-use login alert revoke token (`GETDEL`) and revokes the target session (or all active sessions and refresh tokens for the account when `revoke_all_other_sessions` is `true`), triggering instant SSE kickout and Back-Channel Logout."
       }
     },
     "/api/v1/auth/step-up/email-otp/start": {
@@ -5527,7 +5600,7 @@
         "tags": [
           "Auth"
         ],
-        "summary": "Sends a one-time verification code to the user's verified email address for AAL1 step-up.",
+        "summary": "Step Up Email OTP Start",
         "operationId": "step_up_email_otp_start",
         "requestBody": {
           "content": {
@@ -5602,7 +5675,8 @@
             "cookie_auth": [],
             "csrf_token": []
           }
-        ]
+        ],
+        "description": "Sends a one-time verification code to the user's verified email address for AAL1 step-up."
       }
     },
     "/api/v1/auth/step-up/methods": {
@@ -5610,7 +5684,7 @@
         "tags": [
           "Auth"
         ],
-        "summary": "Lists available step-up re-authentication methods and current session assurance metadata.",
+        "summary": "Get Step Up Methods",
         "operationId": "get_step_up_methods",
         "responses": {
           "200": {
@@ -5648,7 +5722,8 @@
           {
             "cookie_auth": []
           }
-        ]
+        ],
+        "description": "Lists available step-up re-authentication methods and current session assurance metadata."
       }
     },
     "/api/v1/auth/step-up/passkey/start": {
@@ -5656,7 +5731,7 @@
         "tags": [
           "Auth"
         ],
-        "summary": "Starts a Passkey (WebAuthn) assertion challenge for step-up authentication.",
+        "summary": "Step Up Passkey Start",
         "operationId": "step_up_passkey_start",
         "responses": {
           "200": {
@@ -5725,7 +5800,8 @@
             "cookie_auth": [],
             "csrf_token": []
           }
-        ]
+        ],
+        "description": "Starts a Passkey (WebAuthn) assertion challenge for step-up authentication."
       }
     },
     "/api/v1/auth/step-up/reauth/{provider}": {
@@ -5733,7 +5809,7 @@
         "tags": [
           "Auth"
         ],
-        "summary": "Starts a fresh OAuth2/OIDC provider re-authentication flow (`prompt=login`) for an already\nlinked identity to satisfy AAL1 freshness step-up.",
+        "summary": "Step Up Reauth Start",
         "operationId": "step_up_reauth_start",
         "parameters": [
           {
@@ -5829,7 +5905,8 @@
             "cookie_auth": [],
             "csrf_token": []
           }
-        ]
+        ],
+        "description": "Starts a fresh OAuth2/OIDC provider re-authentication flow (`prompt=login`) for an already linked identity to satisfy AAL1 freshness step-up."
       }
     },
     "/api/v1/auth/step-up/verify": {
@@ -5837,7 +5914,7 @@
         "tags": [
           "Auth"
         ],
-        "summary": "Verifies a local authentication factor, atomically rotates `session_hash`, sets fresh cookies,\nupdates `auth_time`/`step_up_at`/`acr`/`amr`, and records `auth.step_up_succeeded`.",
+        "summary": "Step Up Verify",
         "operationId": "step_up_verify",
         "requestBody": {
           "content": {
@@ -5906,7 +5983,8 @@
             "cookie_auth": [],
             "csrf_token": []
           }
-        ]
+        ],
+        "description": "Verifies a local authentication factor, atomically rotates `session_hash`, sets fresh cookies, updates `auth_time`/`step_up_at`/`acr`/`amr`, and records `auth.step_up_succeeded`."
       }
     },
     "/api/v1/auth/telegram/otp/start": {
@@ -5914,7 +5992,7 @@
         "tags": [
           "Auth"
         ],
-        "summary": "Generates a single-use short-TTL OTP, stores only its hash in `CacheStore`, and sends it via Telegram Bot API.",
+        "summary": "Telegram OTP Start",
         "operationId": "telegram_otp_start",
         "requestBody": {
           "content": {
@@ -5967,7 +6045,8 @@
               }
             }
           }
-        }
+        },
+        "description": "Generates a single-use short-TTL OTP, stores only its hash in `CacheStore`, and sends it via Telegram Bot API."
       }
     },
     "/api/v1/auth/telegram/otp/verify": {
@@ -5975,7 +6054,7 @@
         "tags": [
           "Auth"
         ],
-        "summary": "Atomically consumes a Telegram OTP challenge via `GETDEL`, verifies the code hash in constant time, and issues an SSO session.",
+        "summary": "Telegram OTP Verify",
         "operationId": "telegram_otp_verify",
         "requestBody": {
           "content": {
@@ -6038,7 +6117,8 @@
               }
             }
           }
-        }
+        },
+        "description": "Atomically consumes a Telegram OTP challenge via `GETDEL`, verifies the code hash in constant time, and issues an SSO session."
       }
     },
     "/api/v1/auth/telegram/widget": {
@@ -6046,7 +6126,7 @@
         "tags": [
           "Auth"
         ],
-        "summary": "Verifies a Telegram Login Widget payload, issues an SSO session cookie, and preserves OIDC `return_to`.",
+        "summary": "Telegram Widget Login",
         "operationId": "telegram_widget_login",
         "requestBody": {
           "content": {
@@ -6109,7 +6189,8 @@
               }
             }
           }
-        }
+        },
+        "description": "Verifies a Telegram Login Widget payload, issues an SSO session cookie, and preserves OIDC `return_to`."
       }
     },
     "/api/v1/auth/{provider}/callback": {
@@ -6117,7 +6198,7 @@
         "tags": [
           "Auth"
         ],
-        "summary": "Completes an interactive OAuth2/OIDC provider callback (`GET` query), resolving or JIT-creating\nthe user strictly by `(provider, provider_user_id)`, or linking an identity when initiated\nfrom `POST /api/v1/profile/identities/{provider}/link`.",
+        "summary": "Login Callback",
         "operationId": "login_callback",
         "parameters": [
           {
@@ -6236,13 +6317,14 @@
               }
             }
           }
-        }
+        },
+        "description": "Completes an interactive OAuth2/OIDC provider callback (`GET` query), resolving or JIT-creating the user strictly by `(provider, provider_user_id)`, or linking an identity when initiated from `POST /api/v1/profile/identities/{provider}/link`."
       },
       "post": {
         "tags": [
           "Auth"
         ],
-        "summary": "Completes a `response_mode=form_post` OAuth2/OIDC provider callback (`POST` form body, used by Sign in with Apple).",
+        "summary": "Login Callback Form Post",
         "operationId": "login_callback_form_post",
         "parameters": [
           {
@@ -6329,7 +6411,8 @@
               }
             }
           }
-        }
+        },
+        "description": "Completes a `response_mode=form_post` OAuth2/OIDC provider callback (`POST` form body, used by Sign in with Apple)."
       }
     },
     "/api/v1/auth/{provider}/login": {
@@ -6337,7 +6420,7 @@
         "tags": [
           "Auth"
         ],
-        "summary": "Initiates an interactive OAuth2/OIDC login flow with the selected provider.",
+        "summary": "Login Start",
         "operationId": "login_start",
         "parameters": [
           {
@@ -6402,7 +6485,8 @@
               }
             }
           }
-        }
+        },
+        "description": "Initiates an interactive OAuth2/OIDC login flow with the selected provider."
       }
     },
     "/api/v1/email/verify/confirm": {
@@ -6410,7 +6494,7 @@
         "tags": [
           "Profile"
         ],
-        "summary": "Atomically consumes an email verification token via `GETDEL`, sets `users.email` and\n`users.email_verified_at`, links `(\"email\", email)` if unclaimed, and records an audit log entry.",
+        "summary": "Email Verify Confirm",
         "operationId": "email_verify_confirm",
         "requestBody": {
           "content": {
@@ -6463,7 +6547,8 @@
               }
             }
           }
-        }
+        },
+        "description": "Atomically consumes an email verification token via `GETDEL`, sets `users.email` and `users.email_verified_at`, links `(\"email\", email)` if unclaimed, and records an audit log entry."
       }
     },
     "/api/v1/meta/capabilities": {
@@ -6471,7 +6556,7 @@
         "tags": [
           "Meta"
         ],
-        "summary": "Returns public runtime capabilities and active feature flags in a single lightweight call\n(no authentication required, zero secrets).",
+        "summary": "Get Capabilities",
         "operationId": "get_capabilities",
         "responses": {
           "200": {
@@ -6497,7 +6582,8 @@
               }
             }
           }
-        }
+        },
+        "description": "Returns public runtime capabilities and active feature flags in a single lightweight call (no authentication required, zero secrets)."
       }
     },
     "/api/v1/oidc/consent/{challenge}": {
@@ -6505,7 +6591,7 @@
         "tags": [
           "Auth"
         ],
-        "summary": "Returns details of an active OIDC consent challenge bound to the authenticated user.",
+        "summary": "Get Consent",
         "operationId": "get_consent",
         "parameters": [
           {
@@ -6564,13 +6650,14 @@
           {
             "cookie_auth": []
           }
-        ]
+        ],
+        "description": "Returns details of an active OIDC consent challenge bound to the authenticated user."
       },
       "post": {
         "tags": [
           "Auth"
         ],
-        "summary": "Approves or denies a pending OIDC consent challenge (single-use `GETDEL`, CSRF-protected).",
+        "summary": "Submit Consent",
         "operationId": "submit_consent",
         "parameters": [
           {
@@ -6660,7 +6747,8 @@
             "cookie_auth": [],
             "csrf_token": []
           }
-        ]
+        ],
+        "description": "Approves or denies a pending OIDC consent challenge (single-use `GETDEL`, CSRF-protected)."
       }
     },
     "/api/v1/oidc/device": {
@@ -6668,7 +6756,7 @@
         "tags": [
           "Auth"
         ],
-        "summary": "Returns details of a pending RFC 8628 device authorization looked up by `user_code`.",
+        "summary": "Get Device Verification",
         "operationId": "get_device_verification",
         "parameters": [
           {
@@ -6747,13 +6835,14 @@
           {
             "cookie_auth": []
           }
-        ]
+        ],
+        "description": "Returns details of a pending RFC 8628 device authorization looked up by `user_code`."
       },
       "post": {
         "tags": [
           "Auth"
         ],
-        "summary": "Approves or denies a pending RFC 8628 device authorization (CSRF-protected).",
+        "summary": "Submit Device Decision",
         "operationId": "submit_device_decision",
         "requestBody": {
           "content": {
@@ -6832,7 +6921,8 @@
             "cookie_auth": [],
             "csrf_token": []
           }
-        ]
+        ],
+        "description": "Approves or denies a pending RFC 8628 device authorization (CSRF-protected)."
       }
     },
     "/api/v1/profile": {
@@ -6840,7 +6930,7 @@
         "tags": [
           "Profile"
         ],
-        "summary": "Returns the authenticated user's profile and linked identities.",
+        "summary": "Get Profile",
         "operationId": "get_profile",
         "responses": {
           "200": {
@@ -6878,13 +6968,14 @@
           {
             "cookie_auth": []
           }
-        ]
+        ],
+        "description": "Returns the authenticated user's profile and linked identities."
       },
       "patch": {
         "tags": [
           "Profile"
         ],
-        "summary": "Partially updates the authenticated user's profile fields and JSONB `preferences`.",
+        "summary": "Patch Profile",
         "operationId": "patch_profile",
         "requestBody": {
           "content": {
@@ -6963,7 +7054,8 @@
             "cookie_auth": [],
             "csrf_token": []
           }
-        ]
+        ],
+        "description": "Partially updates the authenticated user's profile fields and JSONB `preferences`."
       }
     },
     "/api/v1/profile/activity": {
@@ -6971,7 +7063,7 @@
         "tags": [
           "Profile"
         ],
-        "summary": "Returns the authenticated user's personal, sanitized security activity feed.",
+        "summary": "Get Profile Activity",
         "operationId": "get_profile_activity",
         "parameters": [
           {
@@ -7052,7 +7144,8 @@
           {
             "cookie_auth": []
           }
-        ]
+        ],
+        "description": "Returns the authenticated user's personal, sanitized security activity feed."
       }
     },
     "/api/v1/profile/alerts": {
@@ -7060,7 +7153,7 @@
         "tags": [
           "Profile"
         ],
-        "summary": "Returns the authenticated user's login security alert preferences and channel availability.",
+        "summary": "Get Profile Alerts",
         "operationId": "get_profile_alerts",
         "responses": {
           "200": {
@@ -7098,13 +7191,14 @@
           {
             "cookie_auth": []
           }
-        ]
+        ],
+        "description": "Returns the authenticated user's login security alert preferences and channel availability."
       },
       "patch": {
         "tags": [
           "Profile"
         ],
-        "summary": "Updates the authenticated user's login alert preferences (CSRF + non-impersonated session required).",
+        "summary": "Patch Profile Alerts",
         "operationId": "patch_profile_alerts",
         "requestBody": {
           "content": {
@@ -7173,7 +7267,8 @@
             "cookie_auth": [],
             "csrf_token": []
           }
-        ]
+        ],
+        "description": "Updates the authenticated user's login alert preferences (CSRF + non-impersonated session required)."
       }
     },
     "/api/v1/profile/delete": {
@@ -7181,8 +7276,8 @@
         "tags": [
           "Profile"
         ],
-        "summary": "Self-service account deletion (`POST /api/v1/profile/delete`).",
-        "description": "Requires CSRF verification, non-impersonated session, fresh step-up authentication, exact\n`confirm == \"DELETE\"`, `privacy_account_deletion_mode != \"disabled\"`, and guarantees that the\nlast active administrator can never delete their own account.",
+        "summary": "Delete Account",
+        "description": "Self-service account deletion (`POST /api/v1/profile/delete`).\n\nRequires CSRF verification, non-impersonated session, fresh step-up authentication, exact\n`confirm == \"DELETE\"`, `privacy_account_deletion_mode != \"disabled\"`, and guarantees that the\nlast active administrator can never delete their own account.",
         "operationId": "delete_account",
         "requestBody": {
           "content": {
@@ -7259,7 +7354,7 @@
         "tags": [
           "Profile"
         ],
-        "summary": "Cancels a pending self-service account deletion and restores the account to `active`.",
+        "summary": "Cancel Account Deletion",
         "operationId": "cancel_account_deletion",
         "responses": {
           "200": {
@@ -7308,7 +7403,8 @@
             "cookie_auth": [],
             "csrf_token": []
           }
-        ]
+        ],
+        "description": "Cancels a pending self-service account deletion and restores the account to `active`."
       }
     },
     "/api/v1/profile/email/verify/start": {
@@ -7316,7 +7412,7 @@
         "tags": [
           "Profile"
         ],
-        "summary": "Sends a single-use email verification link for the authenticated user's email address\n(or a newly specified email address). Requires valid session + CSRF token.",
+        "summary": "Profile Email Verify Start",
         "operationId": "profile_email_verify_start",
         "requestBody": {
           "content": {
@@ -7405,7 +7501,8 @@
             "cookie_auth": [],
             "csrf_token": []
           }
-        ]
+        ],
+        "description": "Sends a single-use email verification link for the authenticated user's email address (or a newly specified email address). Requires valid session + CSRF token."
       }
     },
     "/api/v1/profile/export": {
@@ -7413,8 +7510,8 @@
         "tags": [
           "Profile"
         ],
-        "summary": "Exports an allowlisted JSON archive of the authenticated user's personal data (GDPR Art. 15/20).",
-        "description": "Permitted for both `Active` and `PendingDeletion` accounts. Requires a non-impersonated\nsession, fresh step-up authentication, `privacy_data_export_enabled == true`, and obeys a\nstrict per-user rate limit of 3 requests per hour.",
+        "summary": "Export Profile Data",
+        "description": "Exports an allowlisted JSON archive of the authenticated user's personal data (GDPR Art. 15/20).\n\nPermitted for both `Active` and `PendingDeletion` accounts. Requires a non-impersonated\nsession, fresh step-up authentication, `privacy_data_export_enabled == true`, and obeys a\nstrict per-user rate limit of 3 requests per hour.",
         "operationId": "export_profile_data",
         "responses": {
           "200": {
@@ -7470,7 +7567,7 @@
         "tags": [
           "Profile"
         ],
-        "summary": "Confirms an explicit authenticated email identity linking challenge with its 6-digit OTP code,\nlinking `(\"email\", normalized_email)` to the authenticated user (CSRF-protected; forbidden while impersonating).",
+        "summary": "Profile Email Identity Link Confirm",
         "operationId": "profile_email_identity_link_confirm",
         "requestBody": {
           "content": {
@@ -7549,7 +7646,8 @@
             "cookie_auth": [],
             "csrf_token": []
           }
-        ]
+        ],
+        "description": "Confirms an explicit authenticated email identity linking challenge with its 6-digit OTP code, linking `(\"email\", normalized_email)` to the authenticated user (CSRF-protected; forbidden while impersonating)."
       }
     },
     "/api/v1/profile/identities/email/start": {
@@ -7557,7 +7655,7 @@
         "tags": [
           "Profile"
         ],
-        "summary": "Starts an explicit authenticated email identity linking flow by sending a 6-digit OTP\nto prove mailbox ownership (CSRF-protected; forbidden while impersonating).",
+        "summary": "Profile Email Identity Link Start",
         "operationId": "profile_email_identity_link_start",
         "requestBody": {
           "content": {
@@ -7646,7 +7744,8 @@
             "cookie_auth": [],
             "csrf_token": []
           }
-        ]
+        ],
+        "description": "Starts an explicit authenticated email identity linking flow by sending a 6-digit OTP to prove mailbox ownership (CSRF-protected; forbidden while impersonating)."
       }
     },
     "/api/v1/profile/identities/{identity_id}": {
@@ -7654,7 +7753,7 @@
         "tags": [
           "Profile"
         ],
-        "summary": "Unlinks an external identity owned by the authenticated user while preventing self-lockout\n(rejects removing the last remaining login method with `409 Conflict`).",
+        "summary": "Unlink Identity",
         "operationId": "unlink_identity",
         "parameters": [
           {
@@ -7735,7 +7834,8 @@
             "cookie_auth": [],
             "csrf_token": []
           }
-        ]
+        ],
+        "description": "Unlinks an external identity owned by the authenticated user while preventing self-lockout (rejects removing the last remaining login method with `409 Conflict`)."
       }
     },
     "/api/v1/profile/identities/{provider}/link": {
@@ -7743,7 +7843,7 @@
         "tags": [
           "Profile"
         ],
-        "summary": "Initiates an explicit OAuth2/OIDC account-linking flow bound to the caller's authenticated\n`UserId` and active `SessionId`.",
+        "summary": "Start Link Identity",
         "operationId": "start_link_identity",
         "parameters": [
           {
@@ -7840,7 +7940,8 @@
             "cookie_auth": [],
             "csrf_token": []
           }
-        ]
+        ],
+        "description": "Initiates an explicit OAuth2/OIDC account-linking flow bound to the caller's authenticated `UserId` and active `SessionId`."
       }
     },
     "/api/v1/profile/impersonation": {
@@ -7848,7 +7949,7 @@
         "tags": [
           "Impersonation"
         ],
-        "summary": "Returns pending impersonation requests, active support code metadata, and active support sessions\nfor the authenticated user (`/profile`).",
+        "summary": "Get Profile Impersonation Status",
         "operationId": "get_profile_impersonation_status",
         "responses": {
           "200": {
@@ -7876,7 +7977,8 @@
           {
             "cookie_auth": []
           }
-        ]
+        ],
+        "description": "Returns pending impersonation requests, active support code metadata, and active support sessions for the authenticated user (`/profile`)."
       }
     },
     "/api/v1/profile/impersonation/requests/{request_id}/approve": {
@@ -7884,7 +7986,7 @@
         "tags": [
           "Impersonation"
         ],
-        "summary": "Approves a pending `admin_request` impersonation by verifying the 6-digit code (atomic `GETDEL`,\nmax 5 attempts before invalidating the request).",
+        "summary": "Approve Impersonation Request",
         "operationId": "approve_impersonation_request",
         "parameters": [
           {
@@ -7954,7 +8056,8 @@
             "cookie_auth": [],
             "csrf_token": []
           }
-        ]
+        ],
+        "description": "Approves a pending `admin_request` impersonation by verifying the 6-digit code (atomic `GETDEL`, max 5 attempts before invalidating the request)."
       }
     },
     "/api/v1/profile/impersonation/requests/{request_id}/deny": {
@@ -7962,7 +8065,7 @@
         "tags": [
           "Impersonation"
         ],
-        "summary": "Denies a pending `admin_request` impersonation.",
+        "summary": "Deny Impersonation Request",
         "operationId": "deny_impersonation_request",
         "parameters": [
           {
@@ -8022,7 +8125,8 @@
             "cookie_auth": [],
             "csrf_token": []
           }
-        ]
+        ],
+        "description": "Denies a pending `admin_request` impersonation."
       }
     },
     "/api/v1/profile/impersonation/sessions/{session_id}/terminate": {
@@ -8030,7 +8134,7 @@
         "tags": [
           "Impersonation"
         ],
-        "summary": "One-click target-user kill switch: immediately revokes an active impersonation session targeting\nthe authenticated user and records `impersonation.ended` in `audit_logs`.",
+        "summary": "Terminate Impersonation Session",
         "operationId": "terminate_impersonation_session",
         "parameters": [
           {
@@ -8091,7 +8195,8 @@
             "cookie_auth": [],
             "csrf_token": []
           }
-        ]
+        ],
+        "description": "One-click target-user kill switch: immediately revokes an active impersonation session targeting the authenticated user and records `impersonation.ended` in `audit_logs`."
       }
     },
     "/api/v1/profile/impersonation/support-code": {
@@ -8099,7 +8204,7 @@
         "tags": [
           "Impersonation"
         ],
-        "summary": "Generates a single-use 10-minute support code for the authenticated user (`impersonation.mode = \"user_code\"`).",
+        "summary": "Generate User Support Code",
         "operationId": "generate_user_support_code",
         "requestBody": {
           "content": {
@@ -8158,13 +8263,14 @@
             "cookie_auth": [],
             "csrf_token": []
           }
-        ]
+        ],
+        "description": "Generates a single-use 10-minute support code for the authenticated user (`impersonation.mode = \"user_code\"`)."
       },
       "delete": {
         "tags": [
           "Impersonation"
         ],
-        "summary": "Revokes the authenticated user's currently active unused support code.",
+        "summary": "Revoke User Support Code",
         "operationId": "revoke_user_support_code",
         "responses": {
           "200": {
@@ -8203,7 +8309,8 @@
             "cookie_auth": [],
             "csrf_token": []
           }
-        ]
+        ],
+        "description": "Revokes the authenticated user's currently active unused support code."
       }
     },
     "/api/v1/profile/mfa": {
@@ -8211,7 +8318,7 @@
         "tags": [
           "MFA"
         ],
-        "summary": "Returns the authenticated user's MFA (2FA) status and enabled second-factor methods.",
+        "summary": "Get MFA Status",
         "operationId": "get_mfa_status",
         "responses": {
           "200": {
@@ -8249,7 +8356,8 @@
           {
             "cookie_auth": []
           }
-        ]
+        ],
+        "description": "Returns the authenticated user's MFA (2FA) status and enabled second-factor methods."
       }
     },
     "/api/v1/profile/mfa/backup-codes/regenerate": {
@@ -8257,7 +8365,7 @@
         "tags": [
           "MFA"
         ],
-        "summary": "Regenerates all 10 single-use backup codes (requires fresh MFA or password verification).",
+        "summary": "Regenerate Backup Codes",
         "operationId": "regenerate_backup_codes",
         "requestBody": {
           "content": {
@@ -8326,7 +8434,8 @@
             "cookie_auth": [],
             "csrf_token": []
           }
-        ]
+        ],
+        "description": "Regenerates all 10 single-use backup codes (requires fresh MFA or password verification)."
       }
     },
     "/api/v1/profile/mfa/preferences": {
@@ -8334,7 +8443,7 @@
         "tags": [
           "MFA"
         ],
-        "summary": "Updates per-user 2FA toggles (`email_otp_enabled`, `webauthn_enabled`).",
+        "summary": "Update MFA Preferences",
         "operationId": "update_mfa_preferences",
         "requestBody": {
           "content": {
@@ -8403,7 +8512,8 @@
             "cookie_auth": [],
             "csrf_token": []
           }
-        ]
+        ],
+        "description": "Updates per-user 2FA toggles (`email_otp_enabled`, `webauthn_enabled`)."
       }
     },
     "/api/v1/profile/mfa/totp": {
@@ -8411,7 +8521,7 @@
         "tags": [
           "MFA"
         ],
-        "summary": "Disables TOTP 2FA after verifying a valid TOTP code or single-use backup code.",
+        "summary": "Disable TOTP",
         "operationId": "disable_totp",
         "requestBody": {
           "content": {
@@ -8480,7 +8590,8 @@
             "cookie_auth": [],
             "csrf_token": []
           }
-        ]
+        ],
+        "description": "Disables TOTP 2FA after verifying a valid TOTP code or single-use backup code."
       }
     },
     "/api/v1/profile/mfa/totp/enroll/confirm": {
@@ -8488,7 +8599,7 @@
         "tags": [
           "MFA"
         ],
-        "summary": "Confirms TOTP enrollment with the first 6-digit code, activating TOTP and issuing 10 backup codes.",
+        "summary": "TOTP Enroll Confirm",
         "operationId": "totp_enroll_confirm",
         "requestBody": {
           "content": {
@@ -8557,7 +8668,8 @@
             "cookie_auth": [],
             "csrf_token": []
           }
-        ]
+        ],
+        "description": "Confirms TOTP enrollment with the first 6-digit code, activating TOTP and issuing 10 backup codes."
       }
     },
     "/api/v1/profile/mfa/totp/enroll/start": {
@@ -8565,7 +8677,7 @@
         "tags": [
           "MFA"
         ],
-        "summary": "Starts TOTP authenticator enrollment by generating an encrypted pending secret and `otpauth://` URI.",
+        "summary": "TOTP Enroll Start",
         "operationId": "totp_enroll_start",
         "responses": {
           "200": {
@@ -8614,7 +8726,8 @@
             "cookie_auth": [],
             "csrf_token": []
           }
-        ]
+        ],
+        "description": "Starts TOTP authenticator enrollment by generating an encrypted pending secret and `otpauth://` URI."
       }
     },
     "/api/v1/profile/passkeys": {
@@ -8622,7 +8735,7 @@
         "tags": [
           "Profile"
         ],
-        "summary": "Lists all Passkeys registered to the authenticated user (never returns raw credential blobs).",
+        "summary": "List Passkeys",
         "operationId": "list_passkeys",
         "responses": {
           "200": {
@@ -8660,7 +8773,8 @@
           {
             "cookie_auth": []
           }
-        ]
+        ],
+        "description": "Lists all Passkeys registered to the authenticated user (never returns raw credential blobs)."
       }
     },
     "/api/v1/profile/passkeys/register/finish": {
@@ -8668,7 +8782,7 @@
         "tags": [
           "Profile"
         ],
-        "summary": "Finishes Passkey registration by atomically consuming the challenge (`GETDEL`), verifying\nattestation via `webauthn-rs`, and persisting the credential + audit log in one `UnitOfWork`.",
+        "summary": "Register Passkey Finish",
         "operationId": "register_passkey_finish",
         "requestBody": {
           "content": {
@@ -8757,7 +8871,8 @@
             "cookie_auth": [],
             "csrf_token": []
           }
-        ]
+        ],
+        "description": "Finishes Passkey registration by atomically consuming the challenge (`GETDEL`), verifying attestation via `webauthn-rs`, and persisting the credential + audit log in one `UnitOfWork`."
       }
     },
     "/api/v1/profile/passkeys/register/start": {
@@ -8765,7 +8880,7 @@
         "tags": [
           "Profile"
         ],
-        "summary": "Starts Passkey registration for the authenticated user and stores a single-use challenge\nbound to `(UserId, SessionId)` in `CacheStore`.",
+        "summary": "Register Passkey Start",
         "operationId": "register_passkey_start",
         "requestBody": {
           "description": "Optional friendly label for the new passkey",
@@ -8851,7 +8966,8 @@
             "cookie_auth": [],
             "csrf_token": []
           }
-        ]
+        ],
+        "description": "Starts Passkey registration for the authenticated user and stores a single-use challenge bound to `(UserId, SessionId)` in `CacheStore`."
       }
     },
     "/api/v1/profile/passkeys/{id}": {
@@ -8859,7 +8975,7 @@
         "tags": [
           "Profile"
         ],
-        "summary": "Deletes a Passkey owned by the authenticated user while enforcing unified last-login-method\nlockout protection (`409 Conflict` if no other credentials or external identities remain).",
+        "summary": "Delete Passkey",
         "operationId": "delete_passkey",
         "parameters": [
           {
@@ -8940,13 +9056,14 @@
             "cookie_auth": [],
             "csrf_token": []
           }
-        ]
+        ],
+        "description": "Deletes a Passkey owned by the authenticated user while enforcing unified last-login-method lockout protection (`409 Conflict` if no other credentials or external identities remain)."
       },
       "patch": {
         "tags": [
           "Profile"
         ],
-        "summary": "Renames a Passkey owned by the authenticated user.",
+        "summary": "Rename Passkey",
         "operationId": "rename_passkey",
         "parameters": [
           {
@@ -9037,7 +9154,8 @@
             "cookie_auth": [],
             "csrf_token": []
           }
-        ]
+        ],
+        "description": "Renames a Passkey owned by the authenticated user."
       }
     },
     "/api/v1/profile/password": {
@@ -9045,7 +9163,7 @@
         "tags": [
           "Profile"
         ],
-        "summary": "Sets or changes the authenticated user's password (CSRF-protected; revokes all other sessions\ninside the same `UnitOfWork` transaction).",
+        "summary": "Set Or Change Password",
         "operationId": "set_or_change_password",
         "requestBody": {
           "content": {
@@ -9134,13 +9252,14 @@
             "cookie_auth": [],
             "csrf_token": []
           }
-        ]
+        ],
+        "description": "Sets or changes the authenticated user's password (CSRF-protected; revokes all other sessions inside the same `UnitOfWork` transaction)."
       },
       "delete": {
         "tags": [
           "Profile"
         ],
-        "summary": "Removes the authenticated user's password credential while enforcing unified last-login-method\nlockout protection (`409 Conflict` if no other identity or passkey remains).",
+        "summary": "Delete Password",
         "operationId": "delete_password",
         "requestBody": {
           "content": {
@@ -9229,7 +9348,8 @@
             "cookie_auth": [],
             "csrf_token": []
           }
-        ]
+        ],
+        "description": "Removes the authenticated user's password credential while enforcing unified last-login-method lockout protection (`409 Conflict` if no other identity or passkey remains)."
       }
     },
     "/api/v1/profile/tokens": {
@@ -9237,7 +9357,7 @@
         "tags": [
           "Profile"
         ],
-        "summary": "Lists the authenticated user's Personal Access Tokens along with effective PAT policy and\navailable scope catalog. Never returns `token_hash` or plaintext token secrets.",
+        "summary": "List Profile Tokens",
         "operationId": "list_profile_tokens",
         "responses": {
           "200": {
@@ -9265,13 +9385,14 @@
           {
             "cookie_auth": []
           }
-        ]
+        ],
+        "description": "Lists the authenticated user's Personal Access Tokens along with effective PAT policy and available scope catalog. Never returns `token_hash` or plaintext token secrets."
       },
       "post": {
         "tags": [
           "Profile"
         ],
-        "summary": "Creates a new scoped Personal Access Token for the authenticated user and returns the\nplaintext `idw_pat_<...>` secret ONCE.",
+        "summary": "Create Profile Token",
         "operationId": "create_profile_token",
         "requestBody": {
           "content": {
@@ -9340,7 +9461,8 @@
             "cookie_auth": [],
             "csrf_token": []
           }
-        ]
+        ],
+        "description": "Creates a new scoped Personal Access Token for the authenticated user and returns the plaintext `idw_pat_<...>` secret ONCE."
       }
     },
     "/api/v1/profile/tokens/revoke-all": {
@@ -9348,7 +9470,7 @@
         "tags": [
           "Profile"
         ],
-        "summary": "Revokes all active Personal Access Tokens belonging to the authenticated user.",
+        "summary": "Revoke All Profile Tokens",
         "operationId": "revoke_all_profile_tokens",
         "responses": {
           "200": {
@@ -9387,7 +9509,8 @@
             "cookie_auth": [],
             "csrf_token": []
           }
-        ]
+        ],
+        "description": "Revokes all active Personal Access Tokens belonging to the authenticated user."
       }
     },
     "/api/v1/profile/tokens/{id}": {
@@ -9395,7 +9518,7 @@
         "tags": [
           "Profile"
         ],
-        "summary": "Revokes a single Personal Access Token owned by the authenticated user.",
+        "summary": "Revoke Profile Token",
         "operationId": "revoke_profile_token",
         "parameters": [
           {
@@ -9466,7 +9589,8 @@
             "cookie_auth": [],
             "csrf_token": []
           }
-        ]
+        ],
+        "description": "Revokes a single Personal Access Token owned by the authenticated user."
       }
     },
     "/api/v1/sessions": {
@@ -9474,7 +9598,7 @@
         "tags": [
           "Sessions"
         ],
-        "summary": "Lists all active (non-revoked, non-expired) SSO sessions for the authenticated user.",
+        "summary": "List Sessions",
         "operationId": "list_sessions",
         "responses": {
           "200": {
@@ -9512,13 +9636,14 @@
           {
             "cookie_auth": []
           }
-        ]
+        ],
+        "description": "Lists all active (non-revoked, non-expired) SSO sessions for the authenticated user."
       },
       "delete": {
         "tags": [
           "Sessions"
         ],
-        "summary": "Revokes all other active SSO sessions of the authenticated user while keeping the current session alive.",
+        "summary": "Revoke Other Sessions",
         "operationId": "revoke_other_sessions",
         "responses": {
           "200": {
@@ -9567,7 +9692,8 @@
             "cookie_auth": [],
             "csrf_token": []
           }
-        ]
+        ],
+        "description": "Revokes all other active SSO sessions of the authenticated user while keeping the current session alive."
       }
     },
     "/api/v1/sessions/others": {
@@ -9575,7 +9701,7 @@
         "tags": [
           "Sessions"
         ],
-        "summary": "Alias endpoint `DELETE /api/v1/sessions/others` revoking all other active SSO sessions.",
+        "summary": "Revoke Other Sessions Alias",
         "operationId": "revoke_other_sessions_alias",
         "responses": {
           "200": {
@@ -9624,7 +9750,8 @@
             "cookie_auth": [],
             "csrf_token": []
           }
-        ]
+        ],
+        "description": "Alias endpoint `DELETE /api/v1/sessions/others` revoking all other active SSO sessions."
       }
     },
     "/api/v1/sessions/{id}": {
@@ -9632,7 +9759,7 @@
         "tags": [
           "Sessions"
         ],
-        "summary": "Revokes a specific active SSO session belonging to the authenticated user.",
+        "summary": "Revoke Session",
         "operationId": "revoke_session",
         "parameters": [
           {
@@ -9713,7 +9840,8 @@
             "cookie_auth": [],
             "csrf_token": []
           }
-        ]
+        ],
+        "description": "Revokes a specific active SSO session belonging to the authenticated user."
       }
     },
     "/api/v1/ui/config": {
@@ -9721,7 +9849,7 @@
         "tags": [
           "UI"
         ],
-        "summary": "Returns public UI branding, OIDC discovery metadata, and public Telegram capabilities\n(no authentication required, zero secrets).",
+        "summary": "Get UI Config",
         "operationId": "get_ui_config",
         "responses": {
           "200": {
@@ -9747,7 +9875,8 @@
               }
             }
           }
-        }
+        },
+        "description": "Returns public UI branding, OIDC discovery metadata, and public Telegram capabilities (no authentication required, zero secrets)."
       }
     },
     "/api/v1/workspace/summary": {
@@ -9755,7 +9884,7 @@
         "tags": [
           "Workspace"
         ],
-        "summary": "Returns the unified workspace overview for the signed-in user (including platform\nmetrics strictly for non-impersonated administrators).",
+        "summary": "Get Workspace Summary",
         "operationId": "get_workspace_summary",
         "responses": {
           "200": {
@@ -9793,7 +9922,8 @@
           {
             "cookie_auth": []
           }
-        ]
+        ],
+        "description": "Returns the unified workspace overview for the signed-in user (including platform metrics strictly for non-impersonated administrators)."
       }
     },
     "/internal/auth/telegram-miniapp": {
@@ -9801,7 +9931,7 @@
         "tags": [
           "Internal"
         ],
-        "summary": "Verifies Telegram Mini App `initData` for a registered `bot_id`, JIT-provisions or resolves the\nuser strictly on `(\"telegram\", telegram_user_id)` inside a `UnitOfWork`, and returns verified\nuser and SSO session data (internal service key required).",
+        "summary": "Telegram Miniapp Exchange",
         "operationId": "telegram_miniapp_exchange",
         "requestBody": {
           "content": {
@@ -9869,7 +9999,8 @@
           {
             "internal_bearer": []
           }
-        ]
+        ],
+        "description": "Verifies Telegram Mini App `initData` for a registered `bot_id`, JIT-provisions or resolves the user strictly on `(\"telegram\", telegram_user_id)` inside a `UnitOfWork`, and returns verified user and SSO session data (internal service key required)."
       }
     },
     "/internal/users/batch": {
@@ -9877,7 +10008,7 @@
         "tags": [
           "Internal"
         ],
-        "summary": "Resolves minimal public profile fields for up to 100 user UUIDs (internal service key required).",
+        "summary": "Batch Users",
         "operationId": "batch_users",
         "requestBody": {
           "content": {
@@ -9935,7 +10066,8 @@
           {
             "internal_bearer": []
           }
-        ]
+        ],
+        "description": "Resolves minimal public profile fields for up to 100 user UUIDs (internal service key required)."
       }
     }
   },

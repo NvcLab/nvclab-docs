@@ -1,5 +1,7 @@
 ---
 title: "Webhooks, Outbox & Audit Export"
+sidebar:
+  label: "Webhooks & Audit"
 description: "Signed HMAC-SHA256 outbound webhooks, transactional Outbox retries, SSRF protection, and SIEM audit log streaming."
 section: "Authentication & Integrations"
 order: 85

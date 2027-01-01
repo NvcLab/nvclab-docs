@@ -1,5 +1,7 @@
 ---
 title: "MCP OAuth 2.1 & Guarded DCR"
+sidebar:
+  label: "MCP OAuth & DCR"
 description: "RFC 8707 Resource Indicators, RFC 9728 Protected Resource Metadata, and Guarded RFC 7591 Dynamic Client Registration for MCP."
 section: "Authentication & Integrations"
 order: 74

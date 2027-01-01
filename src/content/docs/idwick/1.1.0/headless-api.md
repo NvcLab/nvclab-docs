@@ -1,5 +1,7 @@
 ---
 title: "Headless API (SERVE_UI=false)"
+sidebar:
+  label: "Headless API"
 description: "Run idwick v1.1.0 in headless API-only mode with OpenAPI 3.1 discovery, cookie/CSRF or OAuth 2.1 PAR+PKCE auth models, and official v1.1.0 SDK quickstarts."
 section: "API, CLI & Reference"
 order: 88

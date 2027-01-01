@@ -1,5 +1,7 @@
 ---
 title: "ForwardAuth (Caddy, Nginx, Traefik)"
+sidebar:
+  label: "ForwardAuth"
 description: "Protect internal dashboards and homelab apps behind a single idwick SSO session using reverse-proxy ForwardAuth."
 section: "Self-Hosting & Configuration"
 order: 50

@@ -1,5 +1,7 @@
 ---
 title: "Operations & KEK Rotation"
+sidebar:
+  label: "Operations & KEK"
 description: "Zero-downtime KEK rotation across all 8 encrypted stores, JWKS signing key rotation, and health diagnostics in idwick v1.1.0."
 section: "Operations, Security & Troubleshooting"
 order: 110
