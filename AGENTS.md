@@ -1,6 +1,6 @@
 # AGENTS.md — AI Authoring Guide for `docs.nvclab.com`
 
-`nvclab-docs` is a docs-as-code portal powered by Astro 5 Content Collections. Every URL follows:
+`nvclab-docs` is a docs-as-code portal powered by Astro 7 & Starlight. Every URL follows:
 
 ```text
 https://docs.nvclab.com/<project>/<version>/<slug>

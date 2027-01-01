@@ -1,19 +1,18 @@
-import { defineCollection, z } from 'astro:content';
-import { glob } from 'astro/loaders';
+import { defineCollection } from 'astro:content';
+import { docsLoader } from '@astrojs/starlight/loaders';
+import { docsSchema } from '@astrojs/starlight/schema';
+import { z } from 'astro/zod';
 
-const docs = defineCollection({
-  loader: glob({
-    pattern: '**/*.md',
-    base: './src/content/docs',
-    generateId: ({ entry }) => entry.replace(/\.md$/, ''),
+export const collections = {
+  docs: defineCollection({
+    loader: docsLoader({
+      generateId: ({ entry }) => entry.replace(/\.mdx?$/, ''),
+    }),
+    schema: docsSchema({
+      extend: z.object({
+        section: z.string().min(1).optional(),
+        order: z.number().int().nonnegative().optional(),
+      }),
+    }),
   }),
-  schema: z.object({
-    title: z.string().min(1),
-    description: z.string().min(1),
-    section: z.string().min(1).default('General'),
-    order: z.number().int().nonnegative().default(100),
-    draft: z.boolean().default(false),
-  }),
-});
-
-export const collections = { docs };
+};
