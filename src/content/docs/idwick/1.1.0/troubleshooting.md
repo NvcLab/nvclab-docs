@@ -5,11 +5,13 @@ section: "Operations, Security & Troubleshooting"
 order: 130
 ---
 
-Start every investigation by running pre-flight diagnostics:
+:::tip[Start with `idwick doctor`]
+Run pre-flight diagnostics first to catch missing KEKs, untrusted proxy CIDRs, or storage mismatches before digging into logs:
 
 ```bash
-docker compose exec idwick /idwick doctor
+docker compose exec idwick /idwick doctor --json
 ```
+:::
 
 For deeper HTTP/OIDC tracing during debugging, temporarily set `LOG_LEVEL=debug` (or `RUST_LOG=warn,idwick=debug,idwick_server=debug`). Secrets, cookies, and tokens are automatically redacted.
 

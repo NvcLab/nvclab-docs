@@ -9,6 +9,10 @@ order: 80
 
 For full headless API integration details (`SERVE_UI=false`), see [Headless API (`SERVE_UI=false`)](/idwick/1.1.0/headless-api).
 
+:::tip[SemVer compatibility]
+All `1.x` SDK releases follow strict SemVer and maintain wire compatibility with `v0.9.x`, `v1.0.x`, and `v1.1.x` servers.
+:::
+
 ## SDK capabilities (v1.1.0)
 
 - **Auto-discovery by `issuer`:** Fetches `/.well-known/oauth-authorization-server` (with fallback to `/.well-known/openid-configuration`) and caches JWKS with `ETag` / `Cache-Control`.
@@ -88,9 +92,9 @@ async def list_tools(user: IdwickUser = Depends(auth.require_scopes("mcp:read"))
 
 ## Rust (`idwick-sdk@1.1.0`)
 
-```toml
+```toml title="Cargo.toml"
 [dependencies]
-idwick-sdk = { version = "1.0", features = ["axum"] }
+idwick-sdk = { version = "1.1", features = ["axum"] }
 ```
 
 Async `reqwest` + `jsonwebtoken` (`aws-lc-rs`) with `AuthFlow`, PAR, PAT helpers, MCP metadata builders, and optional `axum` feature (`IdwickClaims` extractor + `axum::require_auth`):

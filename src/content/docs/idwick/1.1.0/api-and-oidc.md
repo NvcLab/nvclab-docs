@@ -63,16 +63,16 @@ Unauthenticated, `ETag`-cached endpoint advertising active runtime features and 
 
 When `server.enable_docs: true`, inspect the live schema at:
 
-- `GET /openapi.json` — machine-readable OpenAPI 3.1 specification (generated via `utoipa`)
-- `GET /docs` — interactive API documentation
+- `GET /openapi.json`: machine-readable OpenAPI 3.1 specification (generated via `utoipa`)
+- `GET /docs`: interactive API documentation
 
 Key route groups:
 
-- `/api/v1/meta/capabilities` — public feature discovery (`ETag` cached)
-- `/api/v1/auth/*` — sign-in, Passkeys, Magic Links, 2FA, ForwardAuth (`GET /api/v1/auth/forward`), SSE session events (`GET /api/v1/auth/session/events`)
-- `/api/v1/profile/*` — user profile, linked identities, PATs (`/api/v1/profile/tokens`), MCP delegated connections (`/api/v1/profile/mcp-connections`), security activity feed, GDPR export/deletion
-- `/api/v1/sessions/*` — list and revoke active sessions per device
-- `/api/v1/admin/*` — RBAC admin endpoints for users, user PATs (`/api/v1/admin/users/{id}/tokens`), invites, OIDC clients, app presets, DCR Initial Access Tokens (`/api/v1/admin/dcr/tokens`), MCP servers (`/api/v1/admin/mcp-servers`), MCP Access Bundles (`/api/v1/admin/mcp-bundles`), runtime settings, and `audit_logs`
+- `/api/v1/meta/capabilities`: public feature discovery (`ETag` cached)
+- `/api/v1/auth/*`: sign-in, Passkeys, Magic Links, 2FA, ForwardAuth (`GET /api/v1/auth/forward`), SSE session events (`GET /api/v1/auth/session/events`)
+- `/api/v1/profile/*`: user profile, linked identities, PATs (`/api/v1/profile/tokens`), MCP delegated connections (`/api/v1/profile/mcp-connections`), security activity feed, GDPR export/deletion
+- `/api/v1/sessions/*`: list and revoke active sessions per device
+- `/api/v1/admin/*`: RBAC admin endpoints for users, user PATs (`/api/v1/admin/users/{id}/tokens`), invites, OIDC clients, app presets, DCR Initial Access Tokens (`/api/v1/admin/dcr/tokens`), MCP servers (`/api/v1/admin/mcp-servers`), MCP Access Bundles (`/api/v1/admin/mcp-bundles`), runtime settings, and `audit_logs`
 
 ## Error format
 

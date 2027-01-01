@@ -139,9 +139,66 @@ export default defineConfig({
         }),
         starlightLlmsTxt({
           projectName: 'NvcLab Docs',
-          description: 'Versioned technical documentation for NvcLab projects (https://docs.nvclab.com).',
+          description:
+            'Versioned technical documentation for NvcLab software (docs.nvclab.com), focused on idwick v1.1.0 — a self-hosted OIDC 1.0 and OAuth 2.1 Identity Provider in Rust.',
           details:
-            'Latest idwick documentation is under /idwick/1.1.0/. Append .md to any documentation URL for raw Markdown.',
+            'All documentation sets below cover the latest stable release (idwick v1.1.0). For an agent-ready integration skill, fetch https://docs.nvclab.com/SKILL.md. Append .md to any documentation URL for raw Markdown.',
+          exclude: [
+            'idwick/0.8.0/**',
+            'idwick/0.9.0/**',
+            'idwick/1.0.0/**',
+          ],
+          customSets: [
+            {
+              label: 'Getting Started (v1.1.0)',
+              description: 'Overview, Docker/Helm/binary quickstarts, and Windows setup for idwick v1.1.0',
+              paths: ['idwick/1.1.0/overview', 'idwick/1.1.0/quickstart', 'idwick/1.1.0/windows-quickstart'],
+            },
+            {
+              label: 'Self-Hosting & Configuration (v1.1.0)',
+              description: 'Production topologies, YAML/GitOps config, environment variables, and Caddy/Nginx/Traefik ForwardAuth',
+              paths: [
+                'idwick/1.1.0/self-hosting',
+                'idwick/1.1.0/configuration',
+                'idwick/1.1.0/env-reference',
+                'idwick/1.1.0/forward-auth',
+              ],
+            },
+            {
+              label: 'Authentication, SDKs & MCP (v1.1.0)',
+              description: 'OAuth/OIDC providers, Passkeys, 2FA, app presets, PATs, MCP OAuth 2.1/DCR, webhooks, and TypeScript/Python/Rust SDKs',
+              paths: [
+                'idwick/1.1.0/providers-and-mfa',
+                'idwick/1.1.0/presets',
+                'idwick/1.1.0/personal-access-tokens',
+                'idwick/1.1.0/mcp-oauth-and-dcr',
+                'idwick/1.1.0/mcp-gateway',
+                'idwick/1.1.0/sdks',
+                'idwick/1.1.0/webhooks-and-audit',
+              ],
+            },
+            {
+              label: 'API, CLI & Architecture (v1.1.0)',
+              description: 'Headless API (SERVE_UI=false), OpenAPI 3.1, OIDC/OAuth 2.1 endpoints, CLI reference, and Rust crate architecture',
+              paths: [
+                'idwick/1.1.0/headless-api',
+                'idwick/1.1.0/api-and-oidc',
+                'idwick/1.1.0/cli-reference',
+                'idwick/1.1.0/architecture',
+              ],
+            },
+            {
+              label: 'Operations, Security & Troubleshooting (v1.1.0)',
+              description: 'Upgrading to v1.1.0, KEK rotation, production hardening checklist, security model, and error diagnostics',
+              paths: [
+                'idwick/1.1.0/upgrading',
+                'idwick/1.1.0/operations',
+                'idwick/1.1.0/production-hardening',
+                'idwick/1.1.0/security',
+                'idwick/1.1.0/troubleshooting',
+              ],
+            },
+          ],
         }),
         starlightImageZoom(),
         starlightHeadingBadges(),

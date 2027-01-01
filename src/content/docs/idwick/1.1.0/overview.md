@@ -12,8 +12,8 @@ order: 10
 - **OIDC 1.0 & OAuth 2.1 + PAR:** Discovery (`/.well-known/openid-configuration` & RFC 8414 `/.well-known/oauth-authorization-server`), Pushed Authorization Requests (`POST /oauth/par`, RFC 9126), Authorization Code + mandatory PKCE `S256`, Refresh Token rotation with family-wide reuse detection, Client Credentials (M2M), Device Authorization Grant (RFC 8628), Token Introspection (RFC 7662), and RP-Initiated / Back-Channel Logout.
 - **Personal Access Tokens (PATs):** User-issued `idw_pat_...` scoped tokens with SHA-256 storage, Step-Up creation, `allow_pat_introspection` support on confidential clients, and RFC 7009 revocation.
 - **MCP OAuth 2.1 & Guarded DCR:** RFC 8707 `resource` indicators, RFC 9728 `/.well-known/oauth-protected-resource`, `mcp-server` Admin preset, and guarded RFC 7591 Dynamic Client Registration (`disabled` | `initial_access_token` | `open`).
-- **Standalone MCP Gateway (`NvcLab/mcpwick`):** Core MCP OAuth 2.1 Identity Provider standards (RFC 8707 `resource`, RFC 9728 Protected Resource Metadata, Guarded DCR, PATs) remain built into `idwick` so any external tool or gateway can integrate cleanly; the standalone personal MCP Gateway lives in [`NvcLab/mcpwick`](https://github.com/NvcLab/mcpwick).
-- **Headless API or bundled UI:** Full OpenAPI 3.1 API (`/openapi.json`, `/docs`), `GET /api/v1/meta/capabilities`, and RFC 9457 Problem Details errors. Toggle the built-in React SPA (`/login`, `/consent`, `/profile`, `/admin`) with `SERVE_UI=true|false` — see [Headless API (`SERVE_UI=false`)](/idwick/1.1.0/headless-api).
+- **Standalone MCP Gateway (`NvcLab/mcpwick`):** Core MCP OAuth 2.1 standards (RFC 8707 `resource`, RFC 9728 Protected Resource Metadata, Guarded DCR, PATs) remain built into `idwick`. The standalone personal MCP Gateway lives in [`NvcLab/mcpwick`](https://github.com/NvcLab/mcpwick).
+- **Headless API or bundled UI:** Full OpenAPI 3.1 API (`/openapi.json`, `/docs`), `GET /api/v1/meta/capabilities`, and RFC 9457 Problem Details errors. Toggle the built-in React SPA (`/login`, `/consent`, `/profile`, `/admin`) with `SERVE_UI=true|false`. See [Headless API (`SERVE_UI=false`)](/idwick/1.1.0/headless-api).
 - **Authentication methods:** Google, GitHub, Discord, Apple, Custom OIDC, Telegram Mini App / Login Widget / OTP, Passkeys (WebAuthn / FIDO2), Magic Links, Email OTP, optional Argon2id passwords with HIBP k-Anonymity check, and 2FA (TOTP, WebAuthn, backup codes).
 - **Reverse-proxy ForwardAuth & Presets:** `GET /api/v1/auth/forward` for Caddy, Nginx, and Traefik, plus one-click presets for Grafana, Forgejo, Nextcloud, OpenCloud, Immich, Outline, Portainer, and `mcp-server`.
 - **First-class CLI & SDKs `v1.1.0`:** `idwick init` setup wizard, `idwick doctor --json`, `idwick client`, `idwick token inspect`, zero-downtime 8-store `idwick keys rotate-kek`, plus official `@idwick/sdk@1.1.0`, `idwick==1.1.0`, and `idwick-sdk@1.1.0`.
@@ -23,7 +23,11 @@ order: 10
 
 - **Docker image:** `ghcr.io/nvclab/idwick:v1.1.0` (multi-arch `linux/amd64`, `linux/arm64`, SLSA provenance + SPDX SBOM)
 - **Helm chart:** `oci://ghcr.io/nvclab/charts/idwick:1.1.0`
-- **Native binaries:** Linux (`x86_64`, `aarch64`), macOS (`aarch64`), and Windows (`x86_64`) on [GitHub Releases](https://github.com/NvcLab/idwick/releases) with `SHA256SUMS.txt` and SLSA build provenance — see [Windows Quickstart](/idwick/1.1.0/windows-quickstart)
+- **Native binaries:** Linux (`x86_64`, `aarch64`), macOS (`aarch64`), and Windows (`x86_64`) on [GitHub Releases](https://github.com/NvcLab/idwick/releases) with `SHA256SUMS.txt` and SLSA build provenance. See [Windows Quickstart](/idwick/1.1.0/windows-quickstart).
+
+:::tip[Choosing a storage mode]
+Start with **Single-container SQLite** if you run a single node or homelab. Use **PostgreSQL 18 + Valkey 9** when you need multiple replicas or distributed rate limiting.
+:::
 
 | Mode | Storage & Cache | Idle RSS | Best for |
 | :--- | :--- | :--- | :--- |

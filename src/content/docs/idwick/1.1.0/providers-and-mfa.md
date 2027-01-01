@@ -5,7 +5,11 @@ section: "Authentication & Integrations"
 order: 60
 ---
 
-Every authentication factor in `idwick` is modular and disabled unless configured. External identities never auto-merge on matching email addresses; linking additional providers requires an authenticated session in `/profile`.
+Every authentication factor in `idwick` is modular and disabled until configured.
+
+:::note[No silent account merging]
+External identities bind strictly on `(provider, provider_user_id)` and never auto-merge on matching email addresses. Linking an additional provider requires an authenticated session in `/profile`.
+:::
 
 ## External OAuth2 & OIDC providers
 

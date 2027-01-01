@@ -27,10 +27,7 @@ Official Helm charts are also published as OCI artifacts at `oci://ghcr.io/nvcla
 
 ## Measured `v1.1.0` k6 performance
 
-| Workload | Throughput | Checks Passed | HTTP 5xx | Latency (p50 / p95) | Peak RSS |
-| :--- | :--- | :--- | :--- | :--- | :--- |
-| Core Stress (`k6-stress.js`, 92 max VUs, SQLite WAL) | **38,589 req/s** | 100.00% | 0 | `0.35 ms` / `4.11 ms` | `42.45 MiB` |
-| `v1.0` Endpoints (`k6-v1-endpoints.js`, 105 max VUs: PAR, PAT, MCP `tools/list`, ETag) | **1,785 req/s** | 100.00% | 0 | `39–118 ms` / `52–146 ms` | `86.78 MiB` |
+See the full `v1.1.0` benchmark suite results (`38,589 req/s` Core Stress and `10,487 req/s` `v1.0` Endpoints with `0` HTTP 5xx) in [Overview](/idwick/1.1.0/overview#v110-k6-benchmark-summary).
 
 ## Reverse proxy & client IP trust
 
@@ -41,10 +38,14 @@ TRUSTED_PROXIES="127.0.0.1/32,10.0.0.0/8,172.16.0.0/12"
 CLIENT_IP_HEADER="CF-Connecting-IP"
 ```
 
+:::caution[Avoid proxy-wide rate limits]
+If your reverse proxy's Docker subnet is missing from `TRUSTED_PROXIES`, `idwick` ignores `CLIENT_IP_HEADER` and applies rate limits to the proxy IP instead of individual clients.
+:::
+
 ## Headless API vs bundled UI
 
-- `SERVE_UI=true` — serves `/login`, `/consent`, `/profile`, and `/admin` directly from the Rust binary with precompressed Brotli/gzip assets.
-- `SERVE_UI=false` — backend-only OpenAPI 3.1 API for custom frontends. See [Headless API (`SERVE_UI=false`)](/idwick/1.1.0/headless-api).
+- `SERVE_UI=true`: serves `/login`, `/consent`, `/profile`, and `/admin` directly from the Rust binary with precompressed Brotli/gzip assets.
+- `SERVE_UI=false`: backend-only OpenAPI 3.1 API for custom frontends. See [Headless API (`SERVE_UI=false`)](/idwick/1.1.0/headless-api).
 
 ## Observability
 

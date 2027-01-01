@@ -21,6 +21,20 @@ order: 70
 | **Portainer** | `portainer` (OIDC) | `https://portainer.example.com` |
 | **Caddy / Nginx / Traefik** | ForwardAuth | `GET /api/v1/auth/forward?mode=redirect` |
 
-## RFC 8252 Native Redirect URIs
+## Creating a client from a preset
+
+Create a pre-configured client directly via the CLI or Admin UI (`/admin/clients`):
+
+```bash
+docker compose exec idwick /idwick client create \
+  --preset grafana \
+  --redirect-uri https://grafana.example.com/login/generic_oauth
+```
+
+## RFC 8252 native redirect URIs
 
 Mobile and desktop clients such as Immich use reverse-DNS custom URI schemes (`app.immich:///oauth-callback`). `idwick` validates these schemes strictly per RFC 8252 and requires PKCE `S256` on all public native clients.
+
+:::tip[Exact redirect URI matching]
+`idwick` never normalizes trailing slashes or accepts wildcards in `redirect_uri`. Copy the exact callback URL from your target application.
+:::

@@ -7,7 +7,9 @@ order: 76
 
 `idwick` ships an optional **Unified MCP Gateway** (`idwick-mcp-gateway`) that exposes a single authenticated Streamable HTTP JSON-RPC 2.0 endpoint at `POST /mcp` in front of your upstream MCP servers.
 
-> **Standalone Project:** The Unified MCP Gateway has moved to its own lightweight, OIDC-agnostic repository: **[github.com/NvcLab/mcpwick](https://github.com/NvcLab/mcpwick)**. It pairs with `idwick` out of the box (via `docker-compose.idwick.yml`) or works with any OIDC / OAuth 2.1 Identity Provider (or personal `MCPWICK_API_KEY`). Core MCP OAuth 2.1 IdP standards (RFC 8707 `resource`, RFC 9728 Protected Resource Metadata, Guarded DCR, and PATs) remain permanently built into `idwick`.
+:::note[Standalone project]
+The Unified MCP Gateway has moved to its own lightweight, OIDC-agnostic repository: **[github.com/NvcLab/mcpwick](https://github.com/NvcLab/mcpwick)**. It pairs with `idwick` out of the box (via `docker-compose.idwick.yml`) or works with any OIDC / OAuth 2.1 Identity Provider (or personal `MCPWICK_API_KEY`). Core MCP OAuth 2.1 IdP standards (RFC 8707 `resource`, RFC 9728 Protected Resource Metadata, Guarded DCR, and PATs) remain permanently built into `idwick`.
+:::
 
 It is **disabled by default** (`mcp_gateway.enabled: false`, or `config.mcpGatewayEnabled=false` in the `1.1.0` Helm chart) so headless IdP deployments incur zero overhead.
 
@@ -44,7 +46,7 @@ Register upstream MCP servers in `/admin/mcp` or via the Admin API:
 | `/api/v1/admin/mcp-servers/{id}` | `GET` / `PATCH` / `DELETE` | Inspect, update, or remove an upstream |
 | `/api/v1/admin/mcp-servers/{id}/test` | `POST` | Connectivity & tool-discovery health check |
 
-- **Credential vault:** Upstream API keys, bearer tokens, and custom headers are encrypted at rest with `AES-256-GCM` under `MASTER_ENCRYPTION_KEY` (`kek_version`) and injected only at the gateway boundary — AI agents never see raw upstream secrets.
+- **Credential vault:** Upstream API keys, bearer tokens, and custom headers are encrypted at rest with `AES-256-GCM` under `MASTER_ENCRYPTION_KEY` (`kek_version`) and injected only at the gateway boundary so AI agents never see raw upstream secrets.
 - **SSRF protection:** Upstreams must use `https://` and non-private IPs unless `mcp_gateway.allow_private_upstreams: true` is explicitly enabled for internal labs.
 
 ## Tool-level RBAC, Access Bundles & AAL2 Step-Up

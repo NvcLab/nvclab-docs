@@ -1,11 +1,15 @@
 ---
-title: "Configuration & ForwardAuth"
-description: "Declarative YAML configuration, environment overrides, and reverse-proxy ForwardAuth."
+title: "YAML & GitOps Configuration"
+description: "Declarative YAML configuration, environment variable precedence, and deterministic GitOps export/import."
 section: "Self-Hosting & Configuration"
 order: 40
 ---
 
-`idwick` reads declarative configuration from `config.yml` and allows any value to be overridden via environment variables. Secrets (`MASTER_ENCRYPTION_KEY`, `POSTGRES_PASSWORD`, provider client secrets) should always be injected via environment variables or a secret manager.
+`idwick` reads declarative configuration from `config.yml` and lets you override any key with environment variables. Inject secrets (`MASTER_ENCRYPTION_KEY`, `POSTGRES_PASSWORD`, provider client secrets) through environment variables or a secret manager rather than committing them to `config.yml`.
+
+:::caution[Keep secrets out of `config.yml`]
+`idwick config export` intentionally strips client secrets, SMTP passwords, webhook HMAC secrets, signing keys, and users so exported manifests stay safe for Git.
+:::
 
 ## Example `config.yml`
 
@@ -35,20 +39,9 @@ webauthn:
   rp_origin: "https://auth.example.com"
 ```
 
-## Caddy ForwardAuth
+## Reverse-proxy ForwardAuth
 
-Protect internal dashboards or homelab services behind a single `idwick` session:
-
-```text
-app.example.com {
-  forward_auth idwick:8080 {
-    uri /api/v1/auth/forward?mode=redirect
-    copy_headers X-Idwick-User-Id X-Idwick-Username X-Idwick-Email X-Idwick-Role
-  }
-
-  reverse_proxy internal-app:3000
-}
-```
+To protect internal apps behind a single `idwick` session with Caddy, Nginx, or Traefik, see [ForwardAuth (Caddy, Nginx, Traefik)](/idwick/1.1.0/forward-auth).
 
 ## GitOps config export and import
 

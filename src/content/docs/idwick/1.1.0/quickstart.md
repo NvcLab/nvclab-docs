@@ -62,6 +62,10 @@ docker compose -f docker-compose.sqlite.yml up -d
 docker compose -f docker-compose.sqlite.yml exec idwick /idwick doctor --json
 ```
 
+:::tip[Verify before exposing publicly]
+Run `idwick doctor --json` after every configuration change to verify `MASTER_ENCRYPTION_KEY`, storage migrations, and `TRUSTED_PROXIES`.
+:::
+
 ## Option 3: Isolated PostgreSQL 18 + Valkey 9 stack
 
 ```yaml
@@ -117,7 +121,7 @@ Pre-built, provenance-attested native binaries are available on [GitHub Releases
 
 - **Linux:** `idwick-<tag>-x86_64-unknown-linux-gnu.tar.gz`, `idwick-<tag>-aarch64-unknown-linux-gnu.tar.gz`
 - **macOS (Apple Silicon):** `idwick-<tag>-aarch64-apple-darwin.tar.gz`
-- **Windows (`x86_64`):** `idwick-<tag>-x86_64-pc-windows-msvc.zip` — see [Windows Quickstart](/idwick/1.1.0/windows-quickstart)
+- **Windows (`x86_64`):** `idwick-<tag>-x86_64-pc-windows-msvc.zip` (see [Windows Quickstart](/idwick/1.1.0/windows-quickstart))
 
 ## Local sandbox (development only)
 
@@ -126,4 +130,6 @@ Pre-built, provenance-attested native binaries are available on [GitHub Releases
 idwick serve --dev
 ```
 
-> Never use `--dev` in production. It uses ephemeral in-memory storage and signing keys.
+:::danger[Development only]
+Never use `--dev` in production. It uses ephemeral in-memory storage and regenerates signing keys on every restart.
+:::

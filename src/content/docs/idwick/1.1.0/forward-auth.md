@@ -11,10 +11,10 @@ order: 50
 
 On an authenticated request (`200 OK`), `idwick` returns:
 
-- `X-Idwick-User-Id` — stable UUIDv7 user identifier
-- `X-Idwick-Username` — username
-- `X-Idwick-Email` — verified email address
-- `X-Idwick-Role` — user role (`admin` / `user`)
+- `X-Idwick-User-Id`: stable UUIDv7 user identifier
+- `X-Idwick-Username`: username
+- `X-Idwick-Email`: verified email address
+- `X-Idwick-Role`: user role (`admin` or `user`)
 
 ## Caddy
 
@@ -52,7 +52,25 @@ location / {
 }
 ```
 
-## Security checklist
+## Traefik
 
-- Add every protected origin to `proxy.forward_auth_allowed_origins` (or `FORWARD_AUTH_ALLOWED_ORIGINS`) to prevent open redirects.
-- Ensure your reverse proxy CIDR is included in `TRUSTED_PROXIES`.
+Configure a `forwardAuth` middleware in your dynamic configuration (or Docker labels):
+
+```yaml title="traefik-dynamic.yml"
+http:
+  middlewares:
+    idwick-auth:
+      forwardAuth:
+        address: "http://idwick:8080/api/v1/auth/forward?mode=redirect"
+        trustForwardHeader: true
+        authResponseHeaders:
+          - X-Idwick-User-Id
+          - X-Idwick-Username
+          - X-Idwick-Email
+          - X-Idwick-Role
+```
+
+:::caution[Required security settings]
+- Add every protected origin (scheme + host, e.g. `https://app.example.com`) to `proxy.forward_auth_allowed_origins` (`FORWARD_AUTH_ALLOWED_ORIGINS`) to prevent open redirects.
+- Include your reverse proxy CIDR in `TRUSTED_PROXIES`.
+:::

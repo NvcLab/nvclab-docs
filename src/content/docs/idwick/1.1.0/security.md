@@ -5,7 +5,9 @@ section: "Operations, Security & Troubleshooting"
 order: 120
 ---
 
-For an actionable pre-launch deployment checklist, see [Production Hardening](/idwick/1.1.0/production-hardening).
+:::tip[Pre-launch checklist]
+For an actionable deployment checklist covering KEKs, `TRUSTED_PROXIES`, rate limiting, and backups, see [Production Hardening](/idwick/1.1.0/production-hardening).
+:::
 
 ## Protocol & cryptographic guarantees
 
@@ -22,6 +24,6 @@ For an actionable pre-launch deployment checklist, see [Production Hardening](/i
 
 ## Security backport policy & reporting vulnerabilities
 
-Security fixes merged into `main` with the `security` label are **automatically backported to the latest 3 supported minor release lines (`release/X.Y`)**. Operators who want security patches without new feature rollouts can pin a minor container tag such as `ghcr.io/nvclab/idwick:v1.0`.
+Security fixes merged into `main` with the `security` label are **automatically backported to the latest 3 supported minor release lines (`release/X.Y`)**. Operators who want security patches without new feature rollouts can pin a minor container tag such as `ghcr.io/nvclab/idwick:v1.1`.
 
 Report security issues privately using GitHub Security Advisories as documented in [NvcLab/idwick SECURITY.md](https://github.com/NvcLab/idwick/blob/main/SECURITY.md).
