@@ -1,8 +1,10 @@
 import { readdirSync, readFileSync } from 'node:fs';
 import path from 'node:path';
 import starlight from '@astrojs/starlight';
+import { pluginCollapsibleSections } from '@expressive-code/plugin-collapsible-sections';
+import { pluginLineNumbers } from '@expressive-code/plugin-line-numbers';
 import tailwindcss from '@tailwindcss/vite';
-import { defineConfig } from 'astro/config';
+import { defineConfig, svgoOptimizer } from 'astro/config';
 import starlightHeadingBadges from 'starlight-heading-badges';
 import starlightImageZoom from 'starlight-image-zoom';
 import starlightLlmsTxt from 'starlight-llms-txt';
@@ -41,6 +43,22 @@ export default defineConfig({
   site: 'https://docs.nvclab.com',
   output: 'static',
   trailingSlash: 'ignore',
+  compressHTML: 'jsx',
+  prefetch: {
+    prefetchAll: true,
+    defaultStrategy: 'hover',
+  },
+  build: {
+    inlineStylesheets: 'auto',
+  },
+  experimental: {
+    clientPrerender: true,
+    contentIntellisense: true,
+    svgOptimizer: svgoOptimizer(),
+    incrementalBuild: true,
+    parallelPrerender: true,
+    chromeDevtoolsWorkspace: true,
+  },
   integrations: [
     starlight({
       title: 'NvcLab Docs',
@@ -51,10 +69,27 @@ export default defineConfig({
         src: './public/brand/nvclab.svg',
         alt: 'NvcLab',
       },
+      head: [
+        { tag: 'meta', attrs: { name: 'theme-color', content: '#121212' } },
+        { tag: 'meta', attrs: { property: 'og:site_name', content: 'NvcLab Docs' } },
+      ],
       editLink: {
         baseUrl: 'https://github.com/NvcLab/nvclab-docs/edit/main/',
       },
       lastUpdated: true,
+      pagination: true,
+      pagefind: true,
+      credits: false,
+      tableOfContents: {
+        minHeadingLevel: 2,
+        maxHeadingLevel: 3,
+      },
+      expressiveCode: {
+        plugins: [pluginCollapsibleSections(), pluginLineNumbers()],
+        defaultProps: {
+          showLineNumbers: false,
+        },
+      },
       social: [
         { icon: 'github', label: 'GitHub', href: 'https://github.com/NvcLab/nvclab-docs' },
         { icon: 'external', label: 'nvclab.com', href: 'https://nvclab.com' },
@@ -100,7 +135,10 @@ export default defineConfig({
         }),
         starlightImageZoom(),
         starlightHeadingBadges(),
-        starlightScrollToTop(),
+        starlightScrollToTop({
+          smoothScroll: true,
+          showOnHomepage: false,
+        }),
       ],
     }),
   ],
