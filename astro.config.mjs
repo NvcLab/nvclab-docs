@@ -134,7 +134,14 @@ export default defineConfig({
             { label: 'nvclab.com', link: 'https://nvclab.com', attrs: { target: '_blank', rel: 'noreferrer' } },
           ],
           docs: {
-            showMarkdownActions: true,
+            showMarkdownActions: {
+              agents: {
+                chatgpt: true,
+                claude: true,
+                v0: false,
+                scira: false,
+              },
+            },
           },
         }),
         starlightLlmsTxt({
