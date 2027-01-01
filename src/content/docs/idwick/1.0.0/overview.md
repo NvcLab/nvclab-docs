@@ -23,6 +23,7 @@ order: 10
 
 - **Docker image:** `ghcr.io/nvclab/idwick:v1.0.0` (multi-arch `linux/amd64`, `linux/arm64`, SLSA provenance + SPDX SBOM)
 - **Helm chart:** `oci://ghcr.io/nvclab/charts/idwick:1.0.0`
+- **Native binaries:** Linux (`x86_64`, `aarch64`), macOS (`aarch64`), and Windows (`x86_64`) on [GitHub Releases](https://github.com/NvcLab/idwick/releases) with `SHA256SUMS.txt` and SLSA build provenance — see [Windows Quickstart](/idwick/1.0.0/windows-quickstart)
 
 | Mode | Storage & Cache | Idle RSS | Best for |
 | :--- | :--- | :--- | :--- |
@@ -38,11 +39,12 @@ Measured against the `v1.0.0` native release binary with embedded SQLite WAL + i
 | Suite | Concurrency | Throughput | Checks Passed | HTTP 5xx | Peak RSS |
 | :--- | :--- | :--- | :--- | :--- | :--- |
 | **Core Stress** (`k6-stress.js`: discovery, JWKS, SPA, rate-limit, OIDC validation, body limit) | 82 active / 92 max VUs | **38,589 req/s** (1.93M reqs) | **100.00%** | **0** | **42.45 MiB** (`0.35 ms` p50 / `4.11 ms` p95) |
-| **`v1.0` Endpoints** (`k6-v1-endpoints.js`: RFC 8414 ETag, capabilities ETag, PAR `201`, PAT introspect, MCP `tools/list`) | 105 max VUs | **1,785 req/s** (53.6k reqs) | **100.00%** | **0** | **86.78 MiB** (`<150 ms` p95 across all DB-backed paths) |
+| **`v1.0` Endpoints** (`k6-v1-endpoints.js`: RFC 8414 ETag, capabilities ETag, PAR `201`, PAT introspect, MCP `tools/list`) | 105 max VUs | **10,487 req/s** (314.7k reqs) | **100.00%** | **0** | **89.77 MiB** (`0.63 ms` Discovery p50 / `<61 ms` p95 across all endpoints) |
 
 ## Next steps
 
 - New deployment: [Quickstart](/idwick/1.0.0/quickstart)
+- Local testing on Windows (no Docker): [Windows Quickstart](/idwick/1.0.0/windows-quickstart)
 - Upgrading from `v0.8.x` or `v0.9.x`: [Upgrading to v1.0.0](/idwick/1.0.0/upgrading)
 - Going to production: [Production Hardening](/idwick/1.0.0/production-hardening)
 - Building a custom frontend or API integration: [Headless API (`SERVE_UI=false`)](/idwick/1.0.0/headless-api) & [SDKs & OIDC Clients](/idwick/1.0.0/sdks)

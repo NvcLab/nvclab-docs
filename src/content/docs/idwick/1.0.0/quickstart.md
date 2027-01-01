@@ -111,9 +111,18 @@ helm install idwick oci://ghcr.io/nvclab/charts/idwick --version 1.0.0 \
   --set config.mcpGatewayEnabled=true
 ```
 
+## Option 5: Native binaries (Linux, macOS, Windows)
+
+Pre-built, provenance-attested native binaries are available on [GitHub Releases](https://github.com/NvcLab/idwick/releases):
+
+- **Linux:** `idwick-<tag>-x86_64-unknown-linux-gnu.tar.gz`, `idwick-<tag>-aarch64-unknown-linux-gnu.tar.gz`
+- **macOS (Apple Silicon):** `idwick-<tag>-aarch64-apple-darwin.tar.gz`
+- **Windows (`x86_64`):** `idwick-<tag>-x86_64-pc-windows-msvc.zip` — see [Windows Quickstart](/idwick/1.0.0/windows-quickstart)
+
 ## Local sandbox (development only)
 
 ```bash
+# Binds strictly to 127.0.0.1 and automatically selects a free port if 8080 is busy
 idwick serve --dev
 ```
 
