@@ -7,7 +7,7 @@ order: 76
 
 `idwick` ships an optional **Unified MCP Gateway** (`idwick-mcp-gateway`) that exposes a single authenticated Streamable HTTP JSON-RPC 2.0 endpoint at `POST /mcp` in front of your upstream MCP servers.
 
-> **Roadmap note:** To keep `idwick` focused as a pure, ultra-lightweight OIDC 1.0 & OAuth 2.1 Identity Provider, the Unified MCP Gateway proxy is planned to spin out into a standalone, OIDC-agnostic sibling project (**`NvcLab/mcpwick`**) that works with `idwick` as well as Auth0, Keycloak, Clerk, and Entra ID. Core MCP OAuth 2.1 Identity Provider features (RFC 8707 `resource`, RFC 9728 Protected Resource Metadata, Guarded DCR, and PATs) remain permanently built into `idwick`.
+> **Standalone Project:** The Unified MCP Gateway has moved to its own lightweight, OIDC-agnostic repository: **[github.com/NvcLab/mcpwick](https://github.com/NvcLab/mcpwick)**. It pairs with `idwick` out of the box (via `docker-compose.idwick.yml`) or works with any OIDC / OAuth 2.1 Identity Provider (or personal `MCPWICK_API_KEY`). Core MCP OAuth 2.1 IdP standards (RFC 8707 `resource`, RFC 9728 Protected Resource Metadata, Guarded DCR, and PATs) remain permanently built into `idwick`.
 
 It is **disabled by default** (`mcp_gateway.enabled: false`, or `config.mcpGatewayEnabled=false` in the `1.0.0` Helm chart) so headless IdP deployments incur zero overhead.
 
